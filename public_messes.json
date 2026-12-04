@@ -348,5 +348,81 @@
         "id": "87c1b9996aa46425597762663f80c853e25df9bf"
       }
     ]
+  },
+  {
+    "key": "dimanche_6_decembre_2026",
+    "label": "Dimanche 6 décembre 2026",
+    "date": "2026-12-06",
+    "code": "88122955",
+    "items": [
+      {
+        "type": "song",
+        "id": "01159fec614d44a7d5496ad48958586eb2ce37fb"
+      },
+      {
+        "type": "song",
+        "id": "a3c8b936bd9554998328a40b3353a9902e505260"
+      },
+      {
+        "type": "note",
+        "name": "PREMIÈRE LECTURE",
+        "ref": "Is 40, 1-5.9-11",
+        "content": "Consolez, consolez mon peuple, – dit votre Dieu – parlez au cœur de Jérusalem. Proclamez que son service est accompli, que son crime est expié, qu’elle a reçu de la main du Seigneur le double pour toutes ses fautes.\n\nUne voix proclame : « Dans le désert, préparez le chemin du Seigneur ; tracez droit, dans les terres arides, une route pour notre Dieu. Que tout ravin soit comblé, toute montagne et toute colline abaissées ! que les escarpements se changent en plaine, et les sommets, en large vallée ! Alors se révélera la gloire du Seigneur, et tout être de chair verra que la bouche du Seigneur a parlé. »\n\nMonte sur une haute montagne, toi qui portes la bonne nouvelle à Sion. Élève la voix avec force, toi qui portes la bonne nouvelle à Jérusalem. Élève la voix, ne crains pas. Dis aux villes de Juda : « Voici votre Dieu ! » Voici le Seigneur Dieu ! Il vient avec puissance ; son bras lui soumet tout. Voici le fruit de son travail avec lui, et devant lui, son ouvrage. Comme un berger, il fait paître son troupeau : son bras rassemble les agneaux, il les porte sur son cœur, il mène les brebis qui allaitent.\n\n– Parole du Seigneur."
+      },
+      {
+        "type": "note",
+        "name": "PSAUME",
+        "ref": "84 (85), 9ab.10, 11-12, 13-14",
+        "content": "Fais-nous voir, Seigneur, ton amour, et donne-nous ton salut.\n\nJ’écoute : que dira le Seigneur Dieu ? Ce qu’il dit, c’est la paix pour son peuple et ses fidèles. Son salut est proche de ceux qui le craignent, et la gloire habitera notre terre.\n\nAmour et vérité se rencontrent, justice et paix s’embrassent ; la vérité germera de la terre et du ciel se penchera la justice.\n\nLe Seigneur donnera ses bienfaits, et notre terre donnera son fruit. La justice marchera devant lui, et ses pas traceront le chemin."
+      },
+      {
+        "type": "song",
+        "id": "bdf2da4d577c2f9f1beb95173ed5e8995e91861d"
+      },
+      {
+        "type": "note",
+        "name": "DEUXIÈME LECTURE",
+        "ref": "2 P 3, 8-14",
+        "content": "Bien-aimés, il est une chose qui ne doit pas vous échapper : pour le Seigneur, un seul jour est comme mille ans, et mille ans sont comme un seul jour. Le Seigneur ne tarde pas à tenir sa promesse, alors que certains prétendent qu’il a du retard. Au contraire, il prend patience envers vous, car il ne veut pas en laisser quelques-uns se perdre, mais il veut que tous parviennent à la conversion. Cependant le jour du Seigneur viendra, comme un voleur. Alors les cieux disparaîtront avec fracas, les éléments embrasés seront dissous, la terre, avec tout ce qu’on a fait ici-bas, ne pourra y échapper. Ainsi, puisque tout cela est en voie de dissolution, vous voyez quels hommes vous devez être, en vivant dans la sainteté et la piété, vous qui attendez, vous qui hâtez l’avènement du jour de Dieu, ce jour où les cieux enflammés seront dissous, où les éléments embrasés seront en fusion. Car ce que nous attendons, selon la promesse du Seigneur, c’est un ciel nouveau et une terre nouvelle où résidera la justice. C’est pourquoi, bien-aimés, en attendant cela, faites tout pour qu’on vous trouve sans tache ni défaut, dans la paix.\n\n– Parole du Seigneur."
+      },
+      {
+        "type": "song",
+        "id": "ba23f6071995d0285534830d8a49cbb3ae78bc22"
+      },
+      {
+        "type": "note",
+        "name": "ÉVANGILE",
+        "ref": "Mc 1, 1-8",
+        "content": "Commencement de l’Évangile de Jésus, Christ, Fils de Dieu. Il est écrit dans Isaïe, le prophète : Voici que j’envoie mon messager en avant de toi, pour ouvrir ton chemin. Voix de celui qui crie dans le désert : Préparez le chemin du Seigneur, rendez droits ses sentiers. Alors Jean, celui qui baptisait, parut dans le désert. Il proclamait un baptême de conversion pour le pardon des péchés.\n\nToute la Judée, tous les habitants de Jérusalem se rendaient auprès de lui, et ils étaient baptisés par lui dans le Jourdain, en reconnaissant publiquement leurs péchés. Jean était vêtu de poil de chameau, avec une ceinture de cuir autour des reins ; il se nourrissait de sauterelles et de miel sauvage. Il proclamait : « Voici venir derrière moi celui qui est plus fort que moi ; je ne suis pas digne de m’abaisser pour défaire la courroie de ses sandales. Moi, je vous ai baptisés avec de l’eau ; lui vous baptisera dans l’Esprit Saint. »\n\n– Acclamons la Parole de Dieu."
+      },
+      {
+        "type": "song",
+        "id": "8fd3451028f4a94278e2b0e8e9fb7efeaf7659e6"
+      },
+      {
+        "type": "song",
+        "id": "188247d3b52c8b244f9a5e8bd5dfd9e7d6a2fbc0"
+      },
+      {
+        "type": "song",
+        "id": "94488894c99c2cd9ba86103eced338f0b0f7cc4e"
+      },
+      {
+        "type": "song",
+        "id": "1ed200687a7d2a11042e133b647caab7668a1595"
+      },
+      {
+        "type": "song",
+        "id": "94fbe7ab22918da7c20e79ba38fa04ba9ae5ff4f"
+      },
+      {
+        "type": "song",
+        "id": "1231834e3a3935eb8ba51f701d407fb8ac24ac6a"
+      },
+      {
+        "type": "song",
+        "id": "65be45c223de7ed75970666d080b2a47457f7f0a"
+      }
+    ]
   }
 ]
