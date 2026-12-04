@@ -3486,8 +3486,18 @@
             ${adashLocalCollectionsHtml('playlist')}`;
     }
 
-    function openAdashPlaylistEditor(key) {
+    // Une messe ou playlist publique peut citer des partitions ajoutées depuis le dernier
+    // chargement de la bibliothèque (ajout depuis un autre appareil, ou application restée
+    // ouverte) : on la recharge une fois avant d'afficher « chant introuvable ».
+    async function adashEnsureSongs(ids) {
+        if (!ids.some(id => !state.songs.some(s => s.id === id))) return;
+        showToast('Mise à jour de la bibliothèque…');
+        await loadLibrary();
+    }
+
+    async function openAdashPlaylistEditor(key) {
         if (!confirmDiscardAdashEditor()) return;
+        if (key !== '__new__') await adashEnsureSongs((PUBLIC_PLAYLISTS.find(x => x.key === key) || {}).songIds || []);
         let draft;
         if (key === '__new__') {
             draft = { key: null, label: '', code: generateCategoryCode(allPublicCodes()), splitByCategory: false, cover: null, coverUrl: null, coverDataUrl: null, items: [] };
@@ -3500,7 +3510,7 @@
                 cover: p.cover || null, coverUrl: p.coverUrl || null, coverDataUrl: null,
                 items: (p.songIds || []).map(id => {
                     const src = state.songs.find(s => s.id === id);
-                    const item = { type: 'song', id, name: src ? src.name : '(chant introuvable)' };
+                    const item = { type: 'song', id, name: src ? src.name : '' };
                     if (overrides[id] && overrides[id].displayName) item.displayName = overrides[id].displayName;
                     return item;
                 })
@@ -3757,8 +3767,9 @@
             ${adashLocalCollectionsHtml('messe')}`;
     }
 
-    function openAdashMesseEditor(key) {
+    async function openAdashMesseEditor(key) {
         if (!confirmDiscardAdashEditor()) return;
+        if (key !== '__new__') await adashEnsureSongs(((PUBLIC_MESSES.find(x => x.key === key) || {}).items || []).filter(it => it.type !== 'note').map(it => it.id));
         let draft;
         if (key === '__new__') {
             const today = new Date().toISOString().slice(0, 10);
@@ -3771,7 +3782,7 @@
                 items: (m.items || []).map(it => {
                     if (it.type === 'note') return { type: 'note', name: it.name, ref: it.ref || '', content: it.content || '' };
                     const src = state.songs.find(s => s.id === it.id);
-                    const item = { type: 'song', id: it.id, name: src ? src.name : '(chant introuvable)' };
+                    const item = { type: 'song', id: it.id, name: src ? src.name : '' };
                     if (it.displayName) item.displayName = it.displayName;
                     return item;
                 })
