@@ -639,5 +639,34 @@
         "displayName": "P9 - PRIÈRE DE CHARLES DE FOUCAULD"
       }
     }
+  },
+  {
+    "key": "merci_marie",
+    "label": "Merci Marie",
+    "code": "19644899",
+    "cover": "covers/playlists/merci_marie-uxhpz5n1.jpg",
+    "coverUrl": null,
+    "splitByCategory": false,
+    "songIds": [
+      "a1b691ab5658d933ac716b1cb0f9b280c69994c9",
+      "3169663d233ad6e14d09572df7d6c61af65699bc",
+      "ab94836fb0dd1d88f2054c5aba7588528b31d72b",
+      "9b399ac713d233a0905b2795f461882f101fd7f2",
+      "55f1bd194342293c67ff8027015d2b46fca6018b",
+      "431761ad73c74ccbdfd1a75db9569f74a481528a",
+      "25989165d245aa9c04e06f0df86a341c175689f7",
+      "17bb4019e5d47c9ed0b0356001c2e2be5c4d2080",
+      "024e7084a27b782bd8c63a445cbdfbcf40d1b5fe",
+      "77c8e0c2d1a0c00949f275f68353e3ca4c1fd1c8",
+      "3bf79e66fdbd07f8a95414a953c472ffeca6fb57",
+      "3dde78dce65e37a1325b1e4a47826cf2c88b1943",
+      "65be45c223de7ed75970666d080b2a47457f7f0a",
+      "9f46c05a2e82231487bd14a34168bb78c4d3f162",
+      "43488ebc6a946fcc942837355d009ef26a15d5df",
+      "eb7e61a6a9d03b2af377405cffed75e4413ef940",
+      "6d275deb5ebe75766296179a79a261cd54b8c25a",
+      "0d9282dc0fcbd035e510b6d381362083ca7b95f7",
+      "34f9c9ef99e627bb026c7f1ff28d62c62cc547c4"
+    ]
   }
 ]
