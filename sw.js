@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cantus-app-shell-v38';
+const CACHE_NAME = 'cantus-app-shell-v39';
 const PDF_CACHE_NAME = 'cantus-pdfs-v1';
 
 // Les fichiers essentiels de l'application à mettre en cache obligatoirement à l'installation
@@ -20,7 +20,10 @@ const ASSETS = [
     'bibliotheque/pdfjs/pdf.worker.min.js',
     'bibliotheque/sortable/Sortable.min.js',
     'bibliotheque/lz-string/lz-string.min.js',
-    'bibliotheque/qrious/qrious.min.js'
+    'bibliotheque/qrious/qrious.min.js',
+    // Polices de l'interface (maquette Canva) : DM Sans (texte) et Onest ExtraBold (titres).
+    'bibliotheque/fonts/DMSans.woff2',
+    'bibliotheque/fonts/Onest.woff2'
     // Les scripts MediaPipe (camera_utils, face_mesh) ne sont pas pré-cachés ici (gros fichiers
     // .wasm/.data inutiles à la quasi-totalité des utilisateurs) : ils sont chargés à la demande
     // par ensureFaceMeshEngine() uniquement si la reconnaissance faciale est activée, puis mis en

@@ -13,13 +13,16 @@
                 : theme;
             document.documentElement.setAttribute('data-theme', resolved);
         } catch (e) {}
+        /* Habillage « maquette Canva » (tablette/PC) : réservé au site. L'app iOS injecte son propre
+           habillage (window.__cantusCSS, posé avant tout script) et garde son rendu. */
+        if (!window.__cantusCSS) document.documentElement.classList.add('cx');
     })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cantus Pro</title>
 
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#090909">
+    <meta name="theme-color" content="#292929">
     <link rel="icon" type="image/x-icon" href="favicon.svg">
     <link rel="apple-touch-icon" href="favico.ico">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -42,23 +45,35 @@
          (reconnaissance faciale désactivée par défaut) — inutile de ralentir le premier chargement pour ça. -->
 
     <style>
+        /* Polices de la maquette : DM Sans (texte, variable 100–1000) et Onest ExtraBold (titres),
+           servies localement depuis bibliotheque/fonts/. */
+        @font-face { font-family: "DM Sans"; src: url("bibliotheque/fonts/DMSans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+        @font-face { font-family: "Onest"; src: url("bibliotheque/fonts/Onest.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
         /* ─── SYSTÈME DE DESIGN (THÈME SOMBRE PAR DÉFAUT) ─── */
         :root {
-            --bg:           #090909;
-            --surface:      #141414;
-            --surface-2:    #1c1c1c;
-            --surface-3:    #252525;
-            --border:       #2a2a2a;
-            --accent:       #c8956c;
-            --accent-dim:   rgba(200,149,108,.18);
-            --accent-glow:  rgba(200,149,108,.35);
-            --text:         #e8e8e8;
-            --text-2:       #888;
-            --text-3:       #555;
-            --danger:       #e05050;
-            --danger-dim:   rgba(224,80,80,.15);
-            --success:      #6dab6d;
-            --track:        #222;
+            /* Palette de la maquette Canva (déc. 2026) : gris anthracite, cartes gris moyen,
+               accent jaune or, vert « en ligne / téléchargé », rouge « en direct ». */
+            --bg:           #292929;
+            --surface:      #3c3c3c;
+            --surface-2:    #454545;
+            --surface-3:    #505050;
+            --border:       #4a4a4a;
+            --accent:       #ffb920;
+            --accent-dim:   rgba(255,185,32,.16);
+            --accent-glow:  rgba(255,185,32,.38);
+            --on-accent:    #1f1f1f;
+            --text:         #ffffff;
+            --text-2:       #b9b9b9;
+            --text-3:       #8a8a8a;
+            --danger:       #df0e25;
+            --danger-dim:   rgba(223,14,37,.16);
+            --success:      #45d63d;
+            --track:        #333;
+            --admin:        #d5a029;
+
+            --font:         "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-title:   "Onest", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
             --r-sm:   6px;
             --r-md:   10px;
@@ -83,21 +98,23 @@
 
         /* ─── THÈME CLAIR ─── */
         :root[data-theme="light"] {
-            --bg:           #f6f3ef;
+            --bg:           #f3f3f1;
             --surface:      #ffffff;
-            --surface-2:    #f1ece5;
-            --surface-3:    #e8e0d4;
-            --border:       #ddd2c2;
-            --accent:       #b9754a;
-            --accent-dim:   rgba(185,117,74,.12);
-            --accent-glow:  rgba(185,117,74,.3);
-            --text:         #1c1917;
-            --text-2:       #756a5c;
-            --text-3:       #a89c8a;
-            --danger:       #c8443a;
-            --danger-dim:   rgba(200,68,58,.1);
-            --success:      #4c9a58;
-            --track:        #e6ddce;
+            --surface-2:    #ececea;
+            --surface-3:    #e2e2df;
+            --border:       #dcdcd8;
+            --accent:       #f0a800;
+            --accent-dim:   rgba(240,168,0,.14);
+            --accent-glow:  rgba(240,168,0,.36);
+            --on-accent:    #1f1f1f;
+            --text:         #1f1f1f;
+            --text-2:       #66665f;
+            --text-3:       #9a9a92;
+            --danger:       #d10d22;
+            --danger-dim:   rgba(209,13,34,.1);
+            --success:      #2fb328;
+            --track:        #e2e2df;
+            --admin:        #c4921c;
 
             --shadow: 0 2px 12px rgba(0,0,0,.08);
             --shadow-lg: 0 6px 30px rgba(0,0,0,.14);
@@ -109,7 +126,7 @@
             margin: 0; padding: 0;
             background: var(--bg);
             color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font);
             font-size: 15px;
             line-height: 1.5;
             height: 100%;
@@ -136,7 +153,7 @@
         .header-actions { display: flex; align-items: center; gap: 6px; }
         .sync-badge { font-size: 11px; font-weight: 500; color: var(--text-3); display: flex; align-items: center; gap: 5px; }
         .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
-        .sync-badge.online .sync-dot { background: #6dab6d; }
+        .sync-badge.online .sync-dot { background: var(--success); }
         .sync-badge.offline .sync-dot { background: var(--danger); }
 
         /* ─── NAV TABS ─── */
@@ -162,10 +179,10 @@
         .btn:active { transform: scale(.96); }
         .btn-ghost { background: var(--surface-2); color: var(--text); }
         .btn-ghost:hover { background: var(--surface-3); }
-        .btn-primary { background: var(--accent); color: #090909; }
-        .btn-primary:hover { background: #d4a57d; }
+        .btn-primary { background: var(--accent); color: var(--on-accent); }
+        .btn-primary:hover { background: var(--accent); filter: brightness(1.06); }
         /* En thème clair, le fond doré est plus lumineux : le texte foncé n'y ressort plus bien */
-        :root[data-theme="light"] .btn-primary { color: #fff; }
+        :root[data-theme="light"] .btn-primary { color: var(--on-accent); }
         .btn-danger { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(224,80,80,.25); }
         .btn-danger:hover { background: rgba(224,80,80,.25); }
         .btn-icon { padding: 10px; background: transparent; color: var(--text-2); min-height: 44px; min-width: 44px; }
@@ -451,11 +468,11 @@
             cursor: pointer;
             transition: background 150ms ease, transform 150ms ease;
         }
-        .nav-page-btn:active { transform: scale(.9); background: rgba(200,149,108,.55); }
+        .nav-page-btn:active { transform: scale(.9); background: rgba(255,185,32,.55); }
         .nav-page-btn.btn-page-prev { left: max(20px, env(safe-area-inset-left)); }
         .nav-page-btn.btn-page-next { right: max(20px, env(safe-area-inset-right)); }
         .nav-page-btn.btn-page-exit { bottom: auto; top: max(20px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: 44px; height: 44px; }
-        .nav-page-btn.btn-page-exit:active { transform: translateX(-50%) scale(.9); background: rgba(200,149,108,.55); }
+        .nav-page-btn.btn-page-exit:active { transform: translateX(-50%) scale(.9); background: rgba(255,185,32,.55); }
         .nav-page-btn.btn-page-exit .icon { width: 20px; height: 20px; }
         .nav-page-btn .icon { width: 24px; height: 24px; }
         /* Précédent/Suivant suivent le réglage "Boutons de page" ET nécessitent plusieurs pages ;
@@ -1074,6 +1091,174 @@
         #annot-canvas { display: block; background: #fff; touch-action: none; box-shadow: 0 4px 24px rgba(0,0,0,.5); cursor: crosshair; }
         .annot-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 14px; pointer-events: none; }
         .annot-pager { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); background: #1f1f1f; border-top: 1px solid #333; flex-shrink: 0; font-size: 14px; }
+
+        /* ═══════════════════════════════════════════════════════════════════════
+           MAQUETTE CANVA (déc. 2026) — tablette en référence, adaptée au PC.
+           Tout est sous .cx (site uniquement, jamais dans l'app iOS) et, pour la mise en
+           page, à partir de 768 px : en dessous, le mobile garde sa barre d'onglets en bas
+           et ses listes (seules la palette et la police changent).
+        ═══════════════════════════════════════════════════════════════════════ */
+        .cx-head, .cx-menu-btn, .cx-toolbar, .card-formats, .messe-cover { display: none; }
+        .cx h1, .cx h2, .cx h3 { font-family: var(--font-title); letter-spacing: -.01em; }
+        .cx .drawer-head h3 { font-family: var(--font-title); }
+
+        /* Menu (tiroir) : à droite, comme sur la maquette, boutons-pilules alignés à droite. */
+        .cx #nav-drawer .drawer-panel { left: auto; right: 0; width: min(340px, 86vw); border-right: none; border-left: none; border-radius: 40px 0 0 40px; background: var(--surface); transform: translateX(100%); }
+        .cx #nav-drawer.open .drawer-panel { transform: translateX(0); }
+        .cx #nav-drawer .drawer-head { border-bottom: none; padding: 28px 28px 8px; }
+        .cx #nav-drawer .drawer-head h3 { visibility: hidden; }
+        .cx #nav-drawer .drawer-body { padding: 8px 28px; }
+        .cx .drawer-nav-list { gap: 12px; align-items: flex-end; }
+        .cx .drawer-nav-item { justify-content: flex-start; flex-direction: row-reverse; width: 100%; max-width: 240px; min-height: 58px; padding: 0 22px; border-radius: 14px; background: var(--bg); color: var(--text); font-size: 16px; font-weight: 700; }
+        .cx .drawer-nav-item .icon { color: var(--text-3); }
+        .cx .drawer-nav-item:hover { background: var(--surface-2); }
+        .cx .drawer-nav-item.active { background: var(--bg); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+        .cx .drawer-nav-item.active .icon { color: var(--accent); }
+        .drawer-foot { padding: 16px 28px 32px; display: flex; justify-content: flex-end; flex-shrink: 0; }
+        .drawer-admin-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 240px; min-height: 58px; border: none; border-radius: 14px; background: var(--admin); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+        .drawer-admin-btn:hover { filter: brightness(1.08); }
+        .drawer-admin-btn .icon { width: 18px; height: 18px; }
+
+        /* Modale « + » (Ajouter une playlist / une messe) */
+        .cx-choice-card { width: 100%; max-width: 420px; padding: 30px 30px 22px; border-radius: 26px; background: var(--bg); box-shadow: var(--shadow-lg); text-align: center; }
+        .cx-choice-card h3 { margin: 0 0 20px; font-size: 20px; color: var(--text); }
+        .cx-choice-list { display: flex; flex-direction: column; gap: 12px; }
+        .cx-choice-btn { min-height: 56px; border: none; border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+        .cx-choice-btn:hover { background: var(--surface-2); }
+        .cx-choice-btn:active { transform: scale(.98); }
+        .cx-choice-cancel { margin-top: 14px; min-height: 44px; padding: 0 18px; border: none; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+        /* Pastille de téléchargement hors-ligne : carré jaune (à télécharger) / vert (téléchargé) */
+        .cx .dl-badge .icon { box-sizing: border-box; width: 26px; height: 26px; padding: 5px; border-radius: 8px; background: var(--accent); color: #fff; stroke-width: 2.6; }
+        .cx .dl-badge.is-downloaded .icon { background: var(--success); color: #fff; }
+
+        @media (min-width: 768px) {
+            /* ── En-tête : horloge + grand titre, menu en haut à droite ── */
+            .cx header { height: auto; align-items: flex-start; padding: 26px var(--cx-pad) 6px; background: var(--bg); border-bottom: none; }
+            .cx header .brand, .cx header .sync-badge { display: none; }
+            .cx .cx-head { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+            .cx .cx-status { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+            .cx .cx-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--success); flex-shrink: 0; }
+            .cx .cx-dot.offline { background: var(--danger); }
+            .cx .cx-title { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.15; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .cx .header-actions { margin-top: 4px; }
+            .cx .cx-menu-btn { display: inline-flex; color: var(--text); }
+            .cx .cx-menu-btn .icon { width: 30px; height: 30px; stroke-width: 2.6; }
+            .cx nav:not(.mobile-nav-bar), .cx .mobile-nav-bar { display: none; }
+            .cx #toast-container { bottom: calc(24px + env(safe-area-inset-bottom)); }
+            .cx { --cx-pad: clamp(24px, 6vw, 64px); }
+            .cx main { padding: 18px var(--cx-pad) 40px; }
+
+            /* ── Recherche : pilule grise, loupe à droite ── */
+            .cx .search-wrap { background: var(--bg); padding-top: 18px; }
+            .cx .search-input { min-height: 54px; padding: 14px 58px 14px 22px; border: none; border-radius: 14px; background: var(--surface); font-size: 16px; font-weight: 600; }
+            .cx .search-input::placeholder { color: var(--text-3); font-weight: 600; }
+            .cx .search-input:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+            .cx .search-field > .icon { left: auto; right: 20px; width: 24px; height: 24px; color: var(--text); stroke-width: 2.2; }
+            .cx .search-field:has(.search-input:not(:placeholder-shown)) > .icon { display: none; }
+            .cx .search-field .search-clear { right: 9px; }
+            .cx select.search-input { min-height: 48px; padding: 10px 40px 10px 18px; font-size: 14px; max-width: 360px; }
+
+            /* ── Barre recherche + « + » (Playlist / Messe) ── */
+            .cx .cx-toolbar { display: flex; gap: 14px; align-items: stretch; margin: 0 0 26px; }
+            .cx .cx-toolbar .search-field { flex: 1; min-width: 0; }
+            .cx .cx-add-btn { flex-shrink: 0; width: 92px; min-height: 54px; border: none; border-radius: 14px; background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+            .cx .cx-add-btn:hover { background: var(--surface-2); }
+            .cx .cx-add-btn:active { transform: scale(.96); }
+            .cx .cx-add-btn .icon { width: 26px; height: 26px; stroke-width: 2.8; }
+            .cx .cx-replaced { display: none; }
+
+            /* ── Titres de sections ── */
+            .cx .cx-section { margin-bottom: 30px; }
+            .cx .cx-section-title, .cx .cx-row-title { margin: 0 0 14px; font-size: 21px; font-weight: 800; color: var(--text); }
+
+            /* ── Accueil : une rangée défilante par catégorie ── */
+            .cx .cx-row { margin-bottom: 26px; }
+            .cx .cx-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+            .cx .cx-row-head .cx-row-title { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .cx .cx-row-count { font-size: 12px; font-weight: 700; color: var(--text-2); background: var(--surface); border-radius: 20px; padding: 2px 9px; }
+            .cx .cx-row-nav { display: none; margin-left: auto; gap: 6px; }
+            .cx .cx-row-all { margin-left: auto; min-height: 36px; padding: 0 14px; border: none; border-radius: 10px; background: transparent; color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+            .cx .cx-row-all:hover { background: var(--accent-dim); }
+            .cx .cx-row-scroll { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px var(--cx-pad) 8px; margin: 0 calc(-1 * var(--cx-pad)); scroll-padding: 0 var(--cx-pad); scrollbar-width: none; }
+            .cx .cx-row-scroll::-webkit-scrollbar { display: none; }
+            .cx .cx-row-scroll > .card { flex: 0 0 216px; scroll-snap-align: start; }
+            .cx .cx-row-scroll .card-badges { display: none !important; }
+
+            /* ── Cartes de chant en tuiles (rangées, recherche, favoris, playlist ouverte) ── */
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card { flex-direction: column; align-items: stretch; gap: 6px; min-height: 112px; margin: 0; padding: 14px 10px 8px 18px; border: none; border-radius: 16px; background: var(--surface); }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card:hover { background: var(--surface-2); }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card .card-title { padding-right: 8px; font-size: 14px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .cx .card-formats { display: flex; flex-direction: column; margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card .card-actions { margin-top: auto; justify-content: flex-end; gap: 0; }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card .card-actions .btn-icon { min-width: 36px; min-height: 36px; padding: 6px; color: var(--text-3); }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card .card-actions .btn-icon:hover { color: var(--text); background: var(--surface-3); }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card .card-actions .dl-badge { order: 9; }
+            .cx :is(.cx-row-scroll, #lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > .card .card-play-btn { display: none; }
+            .cx :is(#lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner):has(> .card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+            .cx :is(#lib-list, #fav-list, #pl-songs-list, .cat-group-body-inner) > :not(.card) { grid-column: 1 / -1; }
+            .cx .cat-group-body-inner { background: transparent; padding: 12px 0 4px; }
+            .cx .cat-group { border: none; border-radius: 16px; background: var(--surface); overflow: hidden; }
+            .cx .cat-group .cat-group-body-inner > .card { background: var(--bg); }
+            .cx .cat-group-header { min-height: 56px; padding: 0 18px; font-size: 16px; font-weight: 700; }
+            .cx .cat-group .cat-group-body-inner { padding: 4px 12px 12px; }
+
+            /* ── Vignettes (playlists : pochette carrée ; messes : bandeau + date) ── */
+            .cx .cx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+            .cx .cx-tiles .playlist-card { position: relative; display: block; aspect-ratio: 1; margin: 0; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: var(--surface); }
+            .cx .cx-tiles .playlist-card:hover { border: none; filter: brightness(1.06); }
+            .cx .cx-tiles .playlist-cover { position: absolute; inset: 0; width: 100%; height: 100%; border: none; border-radius: 0; background: var(--surface); }
+            .cx .cx-tiles .playlist-cover .icon { width: 56px !important; height: 56px !important; margin-bottom: 30%; }
+            .cx .cx-tiles .playlist-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 42px 54px 14px 14px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.78)); }
+            .cx .cx-tiles .playlist-name { font-family: var(--font-title); font-size: 17px; font-weight: 800; line-height: 1.15; color: #fff; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+            .cx .cx-tiles .playlist-desc { display: none; }
+            .cx .cx-tiles .playlist-meta { margin-top: 3px; font-size: 12px; color: rgba(255,255,255,.82); }
+            .cx .cx-tiles .playlist-meta span { color: inherit !important; }
+            .cx .cx-tiles :is(.playlist-actions, .messe-actions) { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 8px; pointer-events: none; }
+            .cx .cx-tiles :is(.playlist-actions, .messe-actions) > * { pointer-events: auto; }
+            .cx .cx-tiles :is(.playlist-actions, .messe-actions) .btn-icon:not(.dl-badge) { min-width: 38px; min-height: 38px; padding: 8px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+            .cx .cx-tiles :is(.playlist-actions, .messe-actions) .dl-badge { position: absolute; right: 6px; bottom: 6px; min-width: 44px; min-height: 44px; padding: 0; background: transparent; }
+            .cx .cx-tiles :is(.playlist-actions, .messe-actions) .dl-badge .icon { width: 30px; height: 30px; padding: 6px; border-radius: 9px; }
+            .cx .cx-tiles .playlist-actions .btn-primary { display: none; }
+
+            .cx .cx-tiles .messe-card { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: var(--surface); min-height: 190px; }
+            .cx .cx-tiles .messe-card:hover { filter: brightness(1.06); }
+            .cx .messe-cover { display: flex; position: relative; height: 112px; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 20% 0%, #6b5326 0%, #3a3122 45%, #2b2b2b 100%); color: rgba(255,185,32,.55); }
+            .cx .messe-cover > .icon { width: 46px; height: 46px; }
+            .cx .messe-pill { position: absolute; left: 12px; bottom: 10px; padding: 3px 10px; border-radius: 20px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+            .cx .cx-tiles .messe-info { padding: 12px 54px 14px 14px; }
+            .cx .cx-tiles .messe-name { font-family: var(--font-title); font-size: 17px; font-weight: 800; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .cx .cx-tiles .messe-meta { font-size: 12px; }
+            .cx .cx-tiles .messe-actions .btn-primary { position: absolute; top: 86px; right: 12px; width: 48px; height: 48px; min-height: 48px; padding: 0 !important; border-radius: 50%; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+            .cx .cx-tiles .messe-actions .btn-primary .icon { width: 18px; height: 18px; margin-left: 2px; }
+            .cx .cx-tiles .messe-actions .btn-primary .btn-label { display: none; }
+
+            /* ── Mode Live (choix hôte / rejoindre) : carte façon modale de la maquette ── */
+            .cx .live-choice { max-width: 420px; margin: 8vh auto 0; padding: 30px; border-radius: 26px; background: var(--surface); }
+            .cx .live-choice .btn { min-height: 56px; border-radius: 16px; font-size: 16px; }
+            .cx .live-choice .btn-ghost { background: var(--bg); }
+            .cx :is(.live-card, .modal-card, .settings-card) { border: none; border-radius: 26px; }
+            .cx .card, .cx .messe-card, .cx .playlist-card { border-color: transparent; }
+            .cx .empty-state { color: var(--text-2); }
+        }
+
+        /* ── PC : menu toujours visible à droite (la maquette l'ouvre en tiroir sur tablette) ── */
+        @media (min-width: 1200px) {
+            .cx #app { margin-right: 300px; }
+            .cx #nav-drawer { visibility: visible; left: auto; width: 300px; z-index: 20; transition: none; }
+            .cx #nav-drawer .drawer-backdrop { display: none; }
+            .cx #nav-drawer .drawer-panel { width: 100%; transform: none; transition: none; border-radius: 0; box-shadow: none; padding-top: 18px; }
+            .cx #nav-drawer .drawer-head { display: none; }
+            .cx #nav-drawer .drawer-body { padding: 22px 30px 8px; }
+            .cx .cx-menu-btn { display: none; }
+            .cx .cx-row-nav { display: flex; }
+            .cx .cx-row-all { margin-left: 4px; }
+            .cx .cx-row-arrow { width: 36px; height: 36px; border: none; border-radius: 10px; background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+            .cx .cx-row-arrow:hover { background: var(--surface-2); }
+            .cx .cx-row-arrow--next .icon { transform: scaleX(-1); }
+            .cx .cx-row-scroll > .card { flex-basis: 232px; }
+            .cx .cx-tiles { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+        }
     </style>
 </head>
 <body onclick="handleCenterTap(event)">
@@ -1148,6 +1333,12 @@
 <div id="app">
     <header>
         <div class="brand">Cantus</div>
+        <!-- En-tête de la maquette (tablette/PC, site uniquement) : pastille de connexion + horloge,
+             puis le titre de la section (« Bonjour … » sur l'accueil). Masqué ailleurs. -->
+        <div class="cx-head">
+            <div class="cx-status"><span class="cx-dot" id="cx-dot"></span><span id="cx-clock"></span></div>
+            <h1 class="cx-title" id="cx-title">Bonjour</h1>
+        </div>
         <div class="header-actions">
             <div class="sync-badge online" id="sync-badge">
                 <span class="sync-dot"></span>
@@ -1160,6 +1351,9 @@
             </button>
             <button class="btn btn-icon" onclick="openSettings()" aria-label="Paramètres" title="Paramètres">
                 <svg class="icon"><use href="#ico-settings"></use></svg>
+            </button>
+            <button class="btn btn-icon cx-menu-btn" onclick="openNavDrawer()" aria-label="Menu" title="Menu">
+                <svg class="icon"><use href="#ico-menu"></use></svg>
             </button>
         </div>
     </header>
@@ -1207,15 +1401,11 @@
             <div class="drawer-nav-list">
                 <button class="drawer-nav-item active" id="navd-library" onclick="showView('library')">
                     <svg class="icon"><use href="#ico-music"></use></svg>
-                    <span>Bibliothèque</span>
+                    <span>Accueil</span>
                 </button>
                 <button class="drawer-nav-item" id="navd-playlist" onclick="showView('playlist')">
                     <svg class="icon"><use href="#ico-list"></use></svg>
-                    <span>Playlists</span>
-                </button>
-                <button class="drawer-nav-item" id="navd-favorites" onclick="showView('favorites')">
-                    <svg class="icon"><use href="#ico-heart"></use></svg>
-                    <span>Favoris</span>
+                    <span>Playlist</span>
                 </button>
                 <button class="drawer-nav-item" id="navd-history" onclick="showView('history')">
                     <svg class="icon"><use href="#ico-clock"></use></svg>
@@ -1223,14 +1413,37 @@
                 </button>
                 <button class="drawer-nav-item" id="navd-planner" onclick="showView('planner')">
                     <svg class="icon"><use href="#ico-cal"></use></svg>
-                    <span>Messes</span>
+                    <span>Messe</span>
+                </button>
+                <button class="drawer-nav-item" id="navd-favorites" onclick="showView('favorites')">
+                    <svg class="icon"><use href="#ico-heart"></use></svg>
+                    <span>Favoris</span>
                 </button>
                 <button class="drawer-nav-item" id="navd-live" onclick="showView('live')">
                     <svg class="icon"><use href="#ico-live"></use></svg>
-                    <span>Mode Live</span>
+                    <span>Live</span>
+                </button>
+                <button class="drawer-nav-item drawer-nav-settings" onclick="closeNavDrawer(); openSettings()">
+                    <svg class="icon"><use href="#ico-settings"></use></svg>
+                    <span>Paramètres</span>
                 </button>
             </div>
         </div>
+        <div class="drawer-foot">
+            <button class="drawer-admin-btn" onclick="cxOpenAdmin()">
+                <svg class="icon"><use href="#ico-dashboard"></use></svg>
+                <span>Administration</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Bouton « + » des sections Playlist / Messe (maquette) : choix de l'ajout. -->
+<div id="cx-add-modal" class="modal-overlay" onclick="if (event.target === this) cxCloseAdd()">
+    <div class="cx-choice-card" role="dialog" aria-modal="true" aria-labelledby="cx-add-title">
+        <h3 id="cx-add-title">Ajouter</h3>
+        <div class="cx-choice-list" id="cx-add-list"></div>
+        <button class="cx-choice-cancel" onclick="cxCloseAdd()">Annuler</button>
     </div>
 </div>
 
@@ -2306,7 +2519,7 @@
         const resolved = resolveTheme(settings.theme);
         document.documentElement.setAttribute('data-theme', resolved);
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', resolved === 'light' ? '#f6f3ef' : '#090909');
+        if (meta) meta.setAttribute('content', resolved === 'light' ? '#f3f3f1' : '#292929');
     }
 
     if (window.matchMedia) {
@@ -6011,6 +6224,8 @@
         const text  = document.getElementById('sync-text');
         badge.className = 'sync-badge ' + (online ? 'online' : 'offline');
         text.textContent = online ? 'À jour' : 'Hors-ligne';
+        const dot = document.getElementById('cx-dot');
+        if (dot) { dot.classList.toggle('offline', !online); dot.title = online ? 'En ligne' : 'Hors-ligne'; }
     }
 
     /* ══════════════════════════════════════════
@@ -6024,6 +6239,7 @@
         document.getElementById('navd-' + v)?.classList.add('active');
         document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.toggle('active', b.id === 'navm-' + v));
         closeNavDrawer();
+        cxSetTitle(v);
 
         const c = document.getElementById('content');
 
@@ -6039,7 +6255,7 @@
                     </div>
                 </div>
                 ${renderCategorySelect('lib-cat', 'library')}
-                <div id="lib-list">${renderCategoryAccordion(state.songs)}</div>`;
+                <div id="lib-list">${renderLibraryHome(state.songs)}</div>`;
         } else if (v === 'favorites') {
             const favSongs = state.songs.filter(s => state.favorites.includes(s.id));
             c.innerHTML = `
@@ -6066,7 +6282,8 @@
                 <div id="history-list">${renderHistoryList(history)}</div>`;
         } else if (v === 'planner') {
             c.innerHTML = `
-                <div class="planner-header">
+                ${cxToolbar('messe', 'Rechercher une messe', 'messes-list')}
+                <div class="planner-header cx-replaced">
                     <button class="btn btn-primary" onclick="newMesse()">
                         <svg class="icon"><use href="#ico-plus"/></svg>
                         Nouvelle Messe
@@ -6079,7 +6296,8 @@
                 <div id="messes-list">${renderMesses()}</div>`;
         } else if (v === 'playlist') {
             c.innerHTML = `
-                <div class="planner-header">
+                ${cxToolbar('playlist', 'Rechercher une playlist', 'playlists-list')}
+                <div class="planner-header cx-replaced">
                     <button class="btn btn-primary" onclick="newPlaylist()">
                         <svg class="icon"><use href="#ico-plus"/></svg>
                         Nouvelle Playlist
@@ -6103,6 +6321,173 @@
             c.classList.add('view-enter');
         }
     }
+
+    /* ══════════════════════════════════════════
+       HABILLAGE « MAQUETTE CANVA » (tablette / PC)
+
+       Actif seulement sur le site (classe .cx posée dans <head>, jamais dans l'app iOS) et à
+       partir de 768 px de large : en-tête horloge + titre, menu à droite, accueil en rangées
+       de cartes par catégorie, playlists et messes en vignettes. En dessous (mobile), le rendu
+       reste celui d'avant (barre d'onglets en bas, listes).
+    ══════════════════════════════════════════ */
+    const CX_WIDE_MQ = window.matchMedia('(min-width: 768px)');
+    function cxWide() { return document.documentElement.classList.contains('cx') && CX_WIDE_MQ.matches; }
+
+    const CX_TITLES = { playlist: 'Playlist', planner: 'Messe', favorites: 'Favoris', history: 'Historique', live: 'Mode Live' };
+    function cxSetTitle(v) {
+        const el = document.getElementById('cx-title');
+        if (!el) return;
+        const name = (localStorage.getItem('cantus_live_name') || '').trim();
+        el.textContent = v === 'library' ? (name ? `Bonjour ${name}` : 'Bonjour') : (CX_TITLES[v] || 'Cantus');
+    }
+
+    function cxTickClock() {
+        const el = document.getElementById('cx-clock');
+        if (el) el.textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    cxTickClock();
+    setInterval(cxTickClock, 1000);
+
+    function cxFormatDate(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+    }
+
+    // Sections titrées de vignettes (« Playlists publiques » / « Mes playlists »…). Une section
+    // vide est omise ; si les deux le sont, on ne devrait pas être ici (état vide géré avant).
+    function cxSections(sections, card) {
+        return sections.filter(([, items]) => items.length).map(([title, items]) => `
+            <section class="cx-section">
+                <h2 class="cx-section-title">${escHtml(title)}</h2>
+                <div class="cx-tiles">${items.map(card).join('')}</div>
+            </section>`).join('');
+    }
+
+    // Recherche + bouton « + » (Playlist / Messe). Masquée sur mobile, où les boutons
+    // « Nouvelle … / Importer » d'origine restent affichés.
+    function cxToolbar(kind, placeholder, listId) {
+        return `
+            <div class="cx-toolbar">
+                <div class="search-field">
+                    <svg class="icon"><use href="#ico-search"/></svg>
+                    <input type="search" class="search-input" placeholder="${placeholder}" oninput="cxFilterTiles(this, '${listId}')" aria-label="${placeholder}">
+                    <button type="button" class="search-clear" onclick="clearSearchField(this)" aria-label="Effacer la recherche"><svg class="icon"><use href="#ico-x"/></svg></button>
+                </div>
+                <button class="cx-add-btn" onclick="cxOpenAdd('${kind}')" aria-label="Ajouter" title="Ajouter">
+                    <svg class="icon"><use href="#ico-plus"/></svg>
+                </button>
+            </div>`;
+    }
+
+    function cxFilterTiles(input, listId) {
+        const q = normalizeSearch(input.value || '');
+        const list = document.getElementById(listId);
+        if (!list) return;
+        list.querySelectorAll('.playlist-card, .messe-card').forEach(card => {
+            const name = card.querySelector('.playlist-name, .messe-name');
+            card.style.display = !q || normalizeSearch(name ? name.textContent : '').includes(q) ? '' : 'none';
+        });
+        list.querySelectorAll('.cx-section').forEach(sec => {
+            sec.style.display = [...sec.querySelectorAll('.playlist-card, .messe-card')].some(c => c.style.display !== 'none') ? '' : 'none';
+        });
+    }
+
+    const CX_ADD_CHOICES = {
+        playlist: { title: 'Ajouter une playlist :', items: [
+            ['Playlist publique', "openCollectionImport('playlist')"],
+            ['Playlist privée', 'newPlaylist()']
+        ] },
+        messe: { title: 'Ajouter une messe :', items: [
+            ['Messe publique', "openCollectionImport('messe')"],
+            ['Messe privée', 'newMesse()']
+        ] }
+    };
+    function cxOpenAdd(kind) {
+        const conf = CX_ADD_CHOICES[kind];
+        if (!conf) return;
+        document.getElementById('cx-add-title').textContent = conf.title;
+        document.getElementById('cx-add-list').innerHTML = conf.items.map(([label, action]) =>
+            `<button class="cx-choice-btn" onclick="cxCloseAdd(); ${action}">${escHtml(label)}</button>`).join('');
+        document.getElementById('cx-add-modal').classList.add('open');
+    }
+    function cxCloseAdd() { document.getElementById('cx-add-modal').classList.remove('open'); }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.getElementById('cx-add-modal')?.classList.contains('open')) cxCloseAdd();
+    });
+
+    // Bouton « Administration » du menu : le Dashboard si les pouvoirs sont actifs, sinon les
+    // Paramètres (où l'on saisit la clé administrateur).
+    function cxOpenAdmin() {
+        closeNavDrawer();
+        if (isAdminActive()) openAdminDashboard(); else openSettings();
+    }
+
+    // Accueil : rangées horizontales par catégorie sur tablette/PC, accordéon sur mobile.
+    function renderLibraryHome(songs) {
+        return cxWide() ? renderCategoryRows(songs) : renderCategoryAccordion(songs);
+    }
+
+    function renderCategoryRows(songs) {
+        const groups = CATEGORIES
+            .map(c => ({ key: c.key, label: c.label, items: songs.filter(s => effectiveCategoriesForSong(s).includes(c.key)) }))
+            .filter(g => g.items.length > 0);
+        if (groups.length === 0) return emptyState('ico-music', 'Aucun chant trouvé.');
+        const row = (key, label, items, rowId) => `
+            <section class="cx-row">
+                <div class="cx-row-head">
+                    <h2 class="cx-row-title">${escHtml(label)}</h2>
+                    <span class="cx-row-count">${items.length}</span>
+                    <div class="cx-row-nav">
+                        <button class="cx-row-arrow" onclick="cxScrollRow('${rowId}', -1)" aria-label="Précédents"><svg class="icon"><use href="#ico-arrow-left"/></svg></button>
+                        <button class="cx-row-arrow cx-row-arrow--next" onclick="cxScrollRow('${rowId}', 1)" aria-label="Suivants"><svg class="icon"><use href="#ico-arrow-left"/></svg></button>
+                    </div>
+                    <button class="cx-row-all" onclick="cxShowCategory('${key}')">Tout voir</button>
+                </div>
+                <div class="cx-row-scroll" id="${rowId}">${renderList(items, 'ico-music', '')}</div>
+            </section>`;
+        return groups.map(g => {
+            const subs = [...new Set(g.items.map(s => s.sub).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+            if (!subs.length) return row(g.key, g.label, g.items, `cx-row-${g.key}`);
+            const plain = g.items.filter(s => !s.sub);
+            return (plain.length ? row(g.key, g.label, plain, `cx-row-${g.key}`) : '') +
+                subs.map((name, i) => row(g.key, `${g.label} · ${name}`, g.items.filter(s => s.sub === name), `cx-row-${g.key}-sub${i}`)).join('');
+        }).join('');
+    }
+
+    function cxScrollRow(id, dir) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        // Animation maison : le défilement « smooth » natif est ignoré par certains navigateurs
+        // sur un conteneur à scroll-snap. On coupe le snap le temps de l'animation.
+        const from = el.scrollLeft;
+        const to = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, from + dir * Math.max(240, el.clientWidth * 0.85)));
+        const t0 = performance.now(), dur = 320;
+        el.style.scrollSnapType = 'none';
+        const step = now => {
+            const k = Math.min(1, (now - t0) / dur);
+            el.scrollLeft = from + (to - from) * (1 - Math.pow(1 - k, 3));
+            if (k < 1) requestAnimationFrame(step); else el.style.scrollSnapType = '';
+        };
+        requestAnimationFrame(step);
+    }
+
+    function cxShowCategory(key) {
+        const sel = document.getElementById('lib-cat');
+        if (!sel) return;
+        sel.value = key;
+        filterLibrary('library');
+        document.getElementById('content')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Passage mobile ⇄ tablette (rotation, fenêtre redimensionnée) : on redessine la liste
+    // affichée pour basculer entre rangées/vignettes et listes.
+    CX_WIDE_MQ.addEventListener('change', () => {
+        if (document.getElementById('lib-list')) filterLibrary('library');
+        const ml = document.getElementById('messes-list');
+        if (ml) ml.innerHTML = renderMesses();
+        const pl = document.getElementById('playlists-list');
+        if (pl) pl.innerHTML = renderPlaylists();
+    });
 
     function renderCategorySelect(id, target) {
         const options = CATEGORIES.map(c => `<option value="${c.key}">${escHtml(c.label)}</option>`).join('');
@@ -6180,14 +6565,15 @@
                 <div class="card-content">
                     <div class="card-title">${escHtml(s.name)}</div>
                     ${s.type === 'song' ? `
-                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    <div class="card-formats"><span>PDF</span>${(s.lyricsUrl || s.lyricsText) ? '<span>Paroles</span>' : ''}</div>
+                    <div class="card-badges" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                         ${catBadges}
                         ${s.isLocal ? `<div class="cat-badge local-badge" style="margin-top:4px;">Local</div>` : ''}
                     </div>` : ''}
                 </div>
                 <div class="card-actions" onclick="event.stopPropagation()">
                     ${settings.offlineMode && s.type === 'song' ? `
-                    <button class="btn btn-icon ${downloaded ? 'is-downloaded' : ''}" onclick="toggleSongDownload('${s.id}', event)" title="${downloaded ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
+                    <button class="btn btn-icon dl-badge ${downloaded ? 'is-downloaded' : ''}" onclick="toggleSongDownload('${s.id}', event)" title="${downloaded ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
                         <svg class="icon"><use href="${downloaded ? '#ico-check' : '#ico-download'}"/></svg>
                     </button>` : ''}
                     ${showEdit ? `
@@ -6224,15 +6610,19 @@
             if (fa !== fb) return fa ? -1 : 1;
             return fa ? da.localeCompare(db) : db.localeCompare(da);
         });
-        return order.map(i => [state.messes[i], i]).map(([m, i]) => `
+        const card = ([m, i]) => `
             <div class="messe-card" onclick="editMesse(${i})">
+                <div class="messe-cover" aria-hidden="true">
+                    <svg class="icon"><use href="#ico-cal"/></svg>
+                    ${m.date ? `<span class="messe-pill">${escHtml(cxFormatDate(m.date))}</span>` : ''}
+                </div>
                 <div class="messe-info">
                     <div class="messe-name">${escHtml(m.name)}</div>
                     <div class="messe-meta">${m.songs.length} élément${m.songs.length !== 1 ? 's' : ''}${m.publicKey ? ' · <span style="color:var(--accent);">Publique</span>' : ''}</div>
                 </div>
                 <div class="messe-actions" onclick="event.stopPropagation()">
                     ${settings.offlineMode ? `
-                    <button class="btn btn-icon ${isCollectionFullyDownloaded(m) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('messe', ${i}, event)" title="${isCollectionFullyDownloaded(m) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
+                    <button class="btn btn-icon dl-badge ${isCollectionFullyDownloaded(m) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('messe', ${i}, event)" title="${isCollectionFullyDownloaded(m) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
                         <svg class="icon"><use href="${isCollectionFullyDownloaded(m) ? '#ico-check' : '#ico-download'}"/></svg>
                     </button>` : ''}
                     ${m.publicKey ? '' : `
@@ -6241,10 +6631,16 @@
                     </button>`}
                     <button class="btn btn-primary" onclick="startPerformance(state.messes[${i}].songs)" title="Lancer la messe" aria-label="Lancer" style="padding:9px 14px;">
                         <svg class="icon icon-sm"><use href="#ico-play"/></svg>
-                        Lancer
+                        <span class="btn-label">Lancer</span>
                     </button>
                 </div>
-            </div>`).join('');
+            </div>`;
+        const pairs = order.map(i => [state.messes[i], i]);
+        if (!cxWide()) return pairs.map(card).join('');
+        return cxSections([
+            ['Messes publiques', pairs.filter(([m]) => m.publicKey)],
+            ['Mes messes', pairs.filter(([m]) => !m.publicKey)]
+        ], card);
     }
 
     function emptyState(iconId, message) {
@@ -6450,7 +6846,7 @@
         const q   = normalizeSearch(searchEl ? searchEl.value : '');
         const cat = catEl ? catEl.value : '';
 
-        if (!cat && !q) return renderCategoryAccordion(state.songs);
+        if (!cat && !q) return renderLibraryHome(state.songs);
 
         const filtered = state.songs.filter(s => (!cat || effectiveCategoriesForSong(s).includes(cat)) && songMatchesSearch(s, q));
         if (cat && !q && filtered.length) return renderGroupBody({ key: cat, items: filtered });
@@ -9824,7 +10220,7 @@
 
     function renderPlaylists() {
         if (state.playlists.length === 0) return emptyState('ico-list', 'Aucune playlist. Créez-en une, ou importez une playlist publique avec le bouton « Importer ».');
-        return state.playlists.map((p, i) => `
+        const card = ([p, i]) => `
             <div class="playlist-card" onclick="viewPlaylist(${i})">
                 <div class="playlist-cover">${playlistCoverHtml(p, 24)}</div>
                 <div class="playlist-info">
@@ -9834,7 +10230,7 @@
                 </div>
                 <div class="playlist-actions" onclick="event.stopPropagation()">
                     ${settings.offlineMode ? `
-                    <button class="btn btn-icon ${isCollectionFullyDownloaded(p) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('playlist', ${i}, event)" title="${isCollectionFullyDownloaded(p) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
+                    <button class="btn btn-icon dl-badge ${isCollectionFullyDownloaded(p) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('playlist', ${i}, event)" title="${isCollectionFullyDownloaded(p) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
                         <svg class="icon"><use href="${isCollectionFullyDownloaded(p) ? '#ico-check' : '#ico-download'}"/></svg>
                     </button>` : ''}
                     ${p.publicKey ? '' : `
@@ -9849,7 +10245,13 @@
                         Ouvrir
                     </button>
                 </div>
-            </div>`).join('');
+            </div>`;
+        const pairs = state.playlists.map((p, i) => [p, i]);
+        if (!cxWide()) return pairs.map(card).join('');
+        return cxSections([
+            ['Playlists publiques', pairs.filter(([p]) => p.publicKey)],
+            ['Mes playlists', pairs.filter(([p]) => !p.publicKey)]
+        ], card);
     }
 
     // Catégories dépliées dans la playlist affichée (repliées par défaut, remises à zéro quand on
