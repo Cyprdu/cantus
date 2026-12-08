@@ -59,9 +59,9 @@
             --surface-2:    #454545;
             --surface-3:    #505050;
             --border:       #4a4a4a;
-            --accent:       #ffb920;
-            --accent-dim:   rgba(255,185,32,.16);
-            --accent-glow:  rgba(255,185,32,.38);
+            --accent:       #e3b04f;
+            --accent-dim:   rgba(227,176,79,.15);
+            --accent-glow:  rgba(227,176,79,.36);
             --on-accent:    #1f1f1f;
             --text:         #ffffff;
             --text-2:       #b9b9b9;
@@ -70,7 +70,7 @@
             --danger-dim:   rgba(223,14,37,.16);
             --success:      #45d63d;
             --track:        #333;
-            --admin:        #d5a029;
+            --admin:        #c79a45;
 
             --font:         "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-title:   "Onest", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -103,9 +103,9 @@
             --surface-2:    #ececea;
             --surface-3:    #e2e2df;
             --border:       #dcdcd8;
-            --accent:       #f0a800;
-            --accent-dim:   rgba(240,168,0,.14);
-            --accent-glow:  rgba(240,168,0,.36);
+            --accent:       #cf9a35;
+            --accent-dim:   rgba(207,154,53,.14);
+            --accent-glow:  rgba(207,154,53,.34);
             --on-accent:    #1f1f1f;
             --text:         #1f1f1f;
             --text-2:       #66665f;
@@ -114,7 +114,7 @@
             --danger-dim:   rgba(209,13,34,.1);
             --success:      #2fb328;
             --track:        #e2e2df;
-            --admin:        #c4921c;
+            --admin:        #b98a35;
 
             --shadow: 0 2px 12px rgba(0,0,0,.08);
             --shadow-lg: 0 6px 30px rgba(0,0,0,.14);
@@ -468,11 +468,11 @@
             cursor: pointer;
             transition: background 150ms ease, transform 150ms ease;
         }
-        .nav-page-btn:active { transform: scale(.9); background: rgba(255,185,32,.55); }
+        .nav-page-btn:active { transform: scale(.9); background: rgba(227,176,79,.55); }
         .nav-page-btn.btn-page-prev { left: max(20px, env(safe-area-inset-left)); }
         .nav-page-btn.btn-page-next { right: max(20px, env(safe-area-inset-right)); }
         .nav-page-btn.btn-page-exit { bottom: auto; top: max(20px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: 44px; height: 44px; }
-        .nav-page-btn.btn-page-exit:active { transform: translateX(-50%) scale(.9); background: rgba(255,185,32,.55); }
+        .nav-page-btn.btn-page-exit:active { transform: translateX(-50%) scale(.9); background: rgba(227,176,79,.55); }
         .nav-page-btn.btn-page-exit .icon { width: 20px; height: 20px; }
         .nav-page-btn .icon { width: 24px; height: 24px; }
         /* Précédent/Suivant suivent le réglage "Boutons de page" ET nécessitent plusieurs pages ;
@@ -1115,7 +1115,7 @@
         .cx .drawer-nav-item.active { background: var(--bg); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
         .cx .drawer-nav-item.active .icon { color: var(--accent); }
         .drawer-foot { padding: 16px 28px 32px; display: flex; justify-content: flex-end; flex-shrink: 0; }
-        .drawer-admin-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 240px; min-height: 58px; border: none; border-radius: 14px; background: var(--admin); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+        .drawer-admin-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 240px; min-height: 58px; border: none; border-radius: 14px; background: var(--admin); color: #1f1f1f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
         .drawer-admin-btn:hover { filter: brightness(1.08); }
         .drawer-admin-btn .icon { width: 18px; height: 18px; }
 
@@ -1126,16 +1126,25 @@
         .cx-choice-btn { min-height: 56px; border: none; border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
         .cx-choice-btn:hover { background: var(--surface-2); }
         .cx-choice-btn:active { transform: scale(.98); }
+        .messe-cover-pick { position: relative; display: flex; align-items: center; justify-content: center; height: 110px; margin-bottom: var(--sp-md); border: 2px dashed var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-2); font-size: 13px; cursor: pointer; overflow: hidden; }
+        .messe-cover-pick:hover { border-color: var(--accent); color: var(--text); }
+        .messe-cover-pick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .messe-cover-pick img:not([hidden]) + .messe-cover-pick-hint { position: relative; padding: 4px 10px; border-radius: 20px; background: rgba(0,0,0,.55); color: #fff; }
+        .messe-cover-pick-hint { display: inline-flex; align-items: center; gap: 6px; }
+        .cover-upload-btn img[hidden] { display: none; }
+        .cx-choice-btn--primary { background: var(--accent); color: var(--on-accent); }
+        .cx-choice-btn--primary:hover { background: var(--accent); filter: brightness(1.06); }
+        .cx-name-input { min-height: 54px; border-radius: 16px; border: none; background: var(--surface); font-size: 16px; font-weight: 600; text-align: center; }
         .cx-choice-cancel { margin-top: 14px; min-height: 44px; padding: 0 18px; border: none; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 
         /* Pastille de téléchargement hors-ligne : carré jaune (à télécharger) / vert (téléchargé) */
-        .cx .dl-badge .icon { box-sizing: border-box; width: 26px; height: 26px; padding: 5px; border-radius: 8px; background: var(--accent); color: #fff; stroke-width: 2.6; }
-        .cx .dl-badge.is-downloaded .icon { background: var(--success); color: #fff; }
+        .cx .dl-badge .icon { box-sizing: border-box; width: 26px; height: 26px; padding: 5px; border-radius: 8px; background: var(--accent); color: #262626; stroke-width: 2.6; }
+        .cx .dl-badge.is-downloaded .icon { background: var(--success); color: #10300e; }
 
         @media (min-width: 768px) {
             /* ── En-tête : horloge + grand titre, menu en haut à droite ── */
             .cx header { height: auto; align-items: flex-start; padding: 26px var(--cx-pad) 6px; background: var(--bg); border-bottom: none; }
-            .cx header .brand, .cx header .sync-badge { display: none; }
+            .cx header .brand, .cx header .sync-badge, .cx header .header-actions > .btn:not(.cx-menu-btn) { display: none !important; }
             .cx .cx-head { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
             .cx .cx-status { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
             .cx .cx-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--success); flex-shrink: 0; }
@@ -1143,14 +1152,17 @@
             .cx .cx-title { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.15; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             .cx .header-actions { margin-top: 4px; }
             .cx .cx-menu-btn { display: inline-flex; color: var(--text); }
-            .cx .cx-menu-btn .icon { width: 30px; height: 30px; stroke-width: 2.6; }
+            .cx .cx-menu-btn { width: 52px; height: 52px; border-radius: 14px; background: var(--surface); }
+            .cx .cx-menu-btn:hover { background: var(--surface-2); }
+            .cx .cx-menu-btn .icon { width: 26px; height: 26px; stroke-width: 2.4; }
+            .cx .cx-title.is-editable { cursor: pointer; }
             .cx nav:not(.mobile-nav-bar), .cx .mobile-nav-bar { display: none; }
             .cx #toast-container { bottom: calc(24px + env(safe-area-inset-bottom)); }
             .cx { --cx-pad: clamp(24px, 6vw, 64px); }
             .cx main { padding: 18px var(--cx-pad) 40px; }
 
             /* ── Recherche : pilule grise, loupe à droite ── */
-            .cx .search-wrap { background: var(--bg); padding-top: 18px; }
+            .cx .search-wrap { top: -18px; margin: -18px calc(-1 * var(--cx-pad)) 16px; padding: 18px var(--cx-pad) 8px; background: var(--bg); }
             .cx .search-input { min-height: 54px; padding: 14px 58px 14px 22px; border: none; border-radius: 14px; background: var(--surface); font-size: 16px; font-weight: 600; }
             .cx .search-input::placeholder { color: var(--text-3); font-weight: 600; }
             .cx .search-input:focus { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -1223,8 +1235,11 @@
 
             .cx .cx-tiles .messe-card { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: var(--surface); min-height: 190px; }
             .cx .cx-tiles .messe-card:hover { filter: brightness(1.06); }
-            .cx .messe-cover { display: flex; position: relative; height: 112px; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 20% 0%, #6b5326 0%, #3a3122 45%, #2b2b2b 100%); color: rgba(255,185,32,.55); }
+            .cx .messe-cover { display: flex; position: relative; height: 112px; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 20% 0%, #5e4c2c 0%, #3a3329 45%, #2d2d2d 100%); color: rgba(227,176,79,.55); }
             .cx .messe-cover > .icon { width: 46px; height: 46px; }
+            .cx .messe-cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+            .cx .messe-pill { display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 80px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .cx .messe-pill .icon { width: 11px; height: 11px; flex-shrink: 0; }
             .cx .messe-pill { position: absolute; left: 12px; bottom: 10px; padding: 3px 10px; border-radius: 20px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
             .cx .cx-tiles .messe-info { padding: 12px 54px 14px 14px; }
             .cx .cx-tiles .messe-name { font-family: var(--font-title); font-size: 17px; font-weight: 800; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1242,15 +1257,8 @@
             .cx .empty-state { color: var(--text-2); }
         }
 
-        /* ── PC : menu toujours visible à droite (la maquette l'ouvre en tiroir sur tablette) ── */
+        /* ── PC : même tiroir que sur tablette ; flèches de défilement sur les rangées ── */
         @media (min-width: 1200px) {
-            .cx #app { margin-right: 300px; }
-            .cx #nav-drawer { visibility: visible; left: auto; width: 300px; z-index: 20; transition: none; }
-            .cx #nav-drawer .drawer-backdrop { display: none; }
-            .cx #nav-drawer .drawer-panel { width: 100%; transform: none; transition: none; border-radius: 0; box-shadow: none; padding-top: 18px; }
-            .cx #nav-drawer .drawer-head { display: none; }
-            .cx #nav-drawer .drawer-body { padding: 22px 30px 8px; }
-            .cx .cx-menu-btn { display: none; }
             .cx .cx-row-nav { display: flex; }
             .cx .cx-row-all { margin-left: 4px; }
             .cx .cx-row-arrow { width: 36px; height: 36px; border: none; border-radius: 10px; background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -1289,6 +1297,7 @@
         <symbol id="ico-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0L21 8a2 2 0 0 1 0 2.8L11 20"></path><line x1="6" y1="11" x2="13" y2="18"></line></symbol>
         <symbol id="ico-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></symbol>
         <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></symbol>
+        <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></symbol>
         <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></symbol>
         <symbol id="ico-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></symbol>
         <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></symbol>
@@ -1435,6 +1444,18 @@
                 <span>Administration</span>
             </button>
         </div>
+    </div>
+</div>
+
+<!-- Prénom affiché en en-tête (« Bonjour … ») : demandé une fois aux utilisateurs existants. -->
+<div id="cx-name-modal" class="modal-overlay">
+    <div class="cx-choice-card" role="dialog" aria-modal="true" aria-labelledby="cx-name-title">
+        <h3 id="cx-name-title">Comment vous appelez-vous ?</h3>
+        <div class="cx-choice-list">
+            <input type="text" id="cx-name-input" class="input-field cx-name-input" placeholder="Votre prénom" maxlength="40" autocomplete="given-name" onkeydown="if (event.key === 'Enter') cxSaveName()">
+            <button class="cx-choice-btn cx-choice-btn--primary" onclick="cxSaveName()">Valider</button>
+        </div>
+        <button class="cx-choice-cancel" onclick="document.getElementById('cx-name-modal').classList.remove('open')">Plus tard</button>
     </div>
 </div>
 
@@ -1876,6 +1897,14 @@
         </div>
         <p class="settings-note" style="margin-bottom: var(--sp-sm);">La date sert à retrouver automatiquement les lectures du jour (AELF).</p>
         <input type="date" id="new-messe-date" class="input-field" style="margin-bottom: var(--sp-md);">
+        <label class="field-label" for="new-messe-location">Lieu</label>
+        <input type="text" id="new-messe-location" class="input-field" placeholder="Ex. : Église Saint-Nizier" maxlength="80" style="margin-bottom: var(--sp-md);">
+        <span class="field-label">Image de couverture</span>
+        <label class="messe-cover-pick" id="new-messe-cover-pick">
+            <img id="new-messe-cover-preview" alt="" hidden>
+            <span class="messe-cover-pick-hint"><svg class="icon"><use href="#ico-image"></use></svg> Choisir une image (facultatif)</span>
+            <input type="file" accept="image/*" style="display:none" onchange="pickNewMesseCover(event)">
+        </label>
         <button class="btn btn-primary" style="width:100%;" onclick="confirmNewMesse()">Créer la messe</button>
     </div>
 </div>
@@ -2709,10 +2738,13 @@
                 <div class="onboard-icon-wrap"><svg class="icon"><use href="#ico-music"></use></svg></div>
                 <h3 style="text-align:center;">Bienvenue sur Cantus</h3>
                 <p>Cantus rassemble les partitions du groupe : cherchez un chant, préparez le déroulé d'une messe, créez des playlists, et lisez les partitions en plein écran en tournant les pages au doigt (ou de la tête, si vous activez la reconnaissance faciale).</p>
-                <p>Deux ou trois petites choses avant de commencer.</p>
+                <p>Deux ou trois petites choses avant de commencer. D'abord, comment vous appelez-vous ?</p>
+                <input type="text" id="onboard-name" class="input-field" placeholder="Votre prénom" maxlength="40" autocomplete="given-name"
+                       style="margin-bottom: var(--sp-md); font-size: 15px;" onkeydown="if (event.key === 'Enter') onboardSaveName()">
                 <div class="onboard-actions">
-                    <button class="btn btn-primary" style="width:100%;" onclick="onboardStep = 1; renderOnboardStep();">Continuer</button>
+                    <button class="btn btn-primary" style="width:100%;" onclick="onboardSaveName()">Continuer</button>
                 </div>`;
+            document.getElementById('onboard-name').value = getUserName();
             return;
         }
 
@@ -2773,6 +2805,14 @@
                     <button class="btn btn-ghost" style="width:100%;" onclick="onboardFinish(false)">Non merci, à la demande</button>
                 </div>`;
         }
+    }
+
+    function onboardSaveName() {
+        const name = document.getElementById('onboard-name').value.trim();
+        if (!name) { showToast('Indiquez votre prénom pour continuer.'); document.getElementById('onboard-name').focus(); return; }
+        setUserName(name);
+        onboardStep = 1;
+        renderOnboardStep();
     }
 
     async function onboardInstallApp() {
@@ -5586,6 +5626,8 @@
         // d'accueil et consentement pour le téléchargement hors-ligne (jamais déclenché sans accord).
         if (shouldShowOnboarding()) {
             startOnboarding();
+        } else if (!getUserName() && document.documentElement.classList.contains('cx')) {
+            cxOpenNameModal();
         }
 
         // Synchronisation réseau avec GitHub en arrière-plan (voir loadLibraryFromCache ci-dessus
@@ -6333,12 +6375,44 @@
     const CX_WIDE_MQ = window.matchMedia('(min-width: 768px)');
     function cxWide() { return document.documentElement.classList.contains('cx') && CX_WIDE_MQ.matches; }
 
+    // Prénom de l'utilisateur (accueil « Bonjour … »), demandé à la première connexion. Repli sur
+    // le prénom déjà saisi pour le Mode Live ; le Mode Live le reprend s'il n'en a pas.
+    const USER_NAME_KEY = 'cantus_user_name';
+    function getUserName() {
+        return (localStorage.getItem(USER_NAME_KEY) || localStorage.getItem('cantus_live_name') || '').trim();
+    }
+    function setUserName(name) {
+        localStorage.setItem(USER_NAME_KEY, name);
+        if (!localStorage.getItem('cantus_live_name')) {
+            localStorage.setItem('cantus_live_name', name);
+            if (typeof liveMyName !== 'undefined' && !liveMyName) liveMyName = name;
+        }
+        const active = document.querySelector('.tab-btn.active');
+        cxSetTitle(active ? active.id.replace('tab-', '') : 'library');
+    }
+    function cxOpenNameModal() {
+        const input = document.getElementById('cx-name-input');
+        input.value = getUserName();
+        document.getElementById('cx-name-modal').classList.add('open');
+        setTimeout(() => input.focus(), 50);
+    }
+    function cxSaveName() {
+        const name = document.getElementById('cx-name-input').value.trim();
+        if (!name) { showToast('Indiquez votre prénom.'); return; }
+        setUserName(name);
+        document.getElementById('cx-name-modal').classList.remove('open');
+    }
+
     const CX_TITLES = { playlist: 'Playlist', planner: 'Messe', favorites: 'Favoris', history: 'Historique', live: 'Mode Live' };
     function cxSetTitle(v) {
         const el = document.getElementById('cx-title');
         if (!el) return;
-        const name = (localStorage.getItem('cantus_live_name') || '').trim();
+        const name = getUserName();
         el.textContent = v === 'library' ? (name ? `Bonjour ${name}` : 'Bonjour') : (CX_TITLES[v] || 'Cantus');
+        // Un clic sur « Bonjour … » permet de changer de prénom.
+        el.classList.toggle('is-editable', v === 'library');
+        el.onclick = v === 'library' ? cxOpenNameModal : null;
+        el.title = v === 'library' ? 'Changer de prénom' : '';
     }
 
     function cxTickClock() {
@@ -6613,12 +6687,13 @@
         const card = ([m, i]) => `
             <div class="messe-card" onclick="editMesse(${i})">
                 <div class="messe-cover" aria-hidden="true">
-                    <svg class="icon"><use href="#ico-cal"/></svg>
-                    ${m.date ? `<span class="messe-pill">${escHtml(cxFormatDate(m.date))}</span>` : ''}
+                    ${m.cover ? `<img src="${escHtml(m.cover)}" alt="" loading="lazy" onerror="this.remove()">` : '<svg class="icon"><use href="#ico-cal"/></svg>'}
+                    ${m.location ? `<span class="messe-pill"><svg class="icon"><use href="#ico-pin"/></svg>${escHtml(m.location)}</span>`
+                      : (m.date ? `<span class="messe-pill">${escHtml(cxFormatDate(m.date))}</span>` : '')}
                 </div>
                 <div class="messe-info">
                     <div class="messe-name">${escHtml(m.name)}</div>
-                    <div class="messe-meta">${m.songs.length} élément${m.songs.length !== 1 ? 's' : ''}${m.publicKey ? ' · <span style="color:var(--accent);">Publique</span>' : ''}</div>
+                    <div class="messe-meta">${m.location && m.date ? `${escHtml(cxFormatDate(m.date))} · ` : ''}${m.songs.length} élément${m.songs.length !== 1 ? 's' : ''}${m.publicKey ? ' · <span style="color:var(--accent);">Publique</span>' : ''}</div>
                 </div>
                 <div class="messe-actions" onclick="event.stopPropagation()">
                     ${settings.offlineMode ? `
@@ -7662,9 +7737,69 @@
     /* ══════════════════════════════════════════
        MESSES — EDITOR
     ══════════════════════════════════════════ */
+    let newMesseCover = null;
+
     function newMesse() {
         document.getElementById('new-messe-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('new-messe-location').value = '';
+        newMesseCover = null;
+        const prev = document.getElementById('new-messe-cover-preview');
+        prev.hidden = true; prev.removeAttribute('src');
         document.getElementById('new-messe-modal').classList.add('open');
+    }
+
+    // Image réduite (côté max 600 px, JPEG) avant stockage local, comme les couvertures de playlist.
+    function compressImageFile(file, maxSize = 600, quality = 0.7) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = reject;
+            reader.onload = e => {
+                const img = new Image();
+                img.onerror = reject;
+                img.onload = () => {
+                    const k = Math.min(1, maxSize / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * k);
+                    canvas.height = Math.round(img.height * k);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function pickNewMesseCover(event) {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+            newMesseCover = await compressImageFile(file);
+            const prev = document.getElementById('new-messe-cover-preview');
+            prev.src = newMesseCover; prev.hidden = false;
+        } catch (e) { showToast("Impossible de lire cette image."); }
+    }
+
+    // Lieu et couverture modifiables ensuite depuis l'éditeur de la messe.
+    function updateMesseLocation(idx, value) {
+        const m = state.messes[idx];
+        if (!m) return;
+        m.location = value.trim();
+        saveMesses();
+    }
+
+    async function changeMesseCover(idx, event) {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        const m = state.messes[idx];
+        if (!file || !m) return;
+        try {
+            m.cover = await compressImageFile(file);
+            saveMesses();
+            const img = document.getElementById('messe-cover-edit-img');
+            if (img) { img.src = m.cover; img.hidden = false; }
+        } catch (e) { showToast("Impossible de lire cette image."); }
     }
 
     function closeNewMesseModal() {
@@ -7683,7 +7818,12 @@
     function confirmNewMesse() {
         const dateStr = document.getElementById('new-messe-date').value;
         if (!dateStr) { showToast('Choisissez une date.'); return; }
-        state.messes.push({ name: formatMesseDateLabel(dateStr), date: dateStr, songs: [] });
+        const location = document.getElementById('new-messe-location').value.trim();
+        const messe = { name: formatMesseDateLabel(dateStr), date: dateStr, songs: [] };
+        if (location) messe.location = location;
+        if (newMesseCover) messe.cover = newMesseCover;
+        newMesseCover = null;
+        state.messes.push(messe);
         saveMesses();
         closeNewMesseModal();
         showView('planner');
@@ -7749,6 +7889,18 @@
                     <button class="btn btn-icon danger" onclick="deleteMesse(${idx})" title="Supprimer" aria-label="Supprimer">
                         <svg class="icon"><use href="#ico-trash"/></svg>
                     </button>
+                </div>
+                <div class="playlist-props-header messe-props">
+                    <label class="cover-upload-btn" title="Modifier la couverture">
+                        <img id="messe-cover-edit-img" src="${escHtml(m.cover || '')}" alt="Couverture" ${m.cover ? '' : 'hidden'}>
+                        <svg class="icon"><use href="#ico-image"/></svg>
+                        <span style="font-size:10px;">Couverture</span>
+                        <input type="file" accept="image/*" style="display:none" onchange="changeMesseCover(${idx}, event)">
+                    </label>
+                    <div class="playlist-props-inputs">
+                        <label class="field-label" for="messe-location-input" style="margin:0;">Lieu</label>
+                        <input type="text" id="messe-location-input" class="input-field" value="${escHtml(m.location || '')}" placeholder="Ex. : Église Saint-Nizier" maxlength="80" onchange="updateMesseLocation(${idx}, this.value)">
+                    </div>
                 </div>
                 ${messeToolsHtml(idx)}
                 <div class="coll-section-title"><span>Déroulé</span><span id="coll-list-count"></span></div>
@@ -10130,7 +10282,8 @@
        IMPORT / EXPORT
     ══════════════════════════════════════════ */
     function openExportModal(idx) {
-        const messe       = state.messes[idx];
+        const messe       = { ...state.messes[idx] };
+        delete messe.cover;
         const jsonString  = JSON.stringify(messe);
         const compressed  = LZString.compressToEncodedURIComponent(jsonString);
         const baseUrl     = window.location.href.split('?')[0];
