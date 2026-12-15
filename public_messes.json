@@ -436,6 +436,10 @@
         "id": "d82d984b3a7e941a1626d7e8ebc8f755665e7bc9"
       },
       {
+        "type": "song",
+        "id": "7a57ab5979262c1c34a1277039b334a13d6f637b"
+      },
+      {
         "type": "note",
         "name": "PREMIÈRE LECTURE",
         "ref": "Is 45, 6b-8.18.21b-25",
@@ -452,6 +456,10 @@
         "id": "1c82818f92bbbd0d740a32007fde66e656e3ab2d"
       },
       {
+        "type": "song",
+        "id": "0cb3e9f3ce1940707475c109e02d61b8a5f80c45"
+      },
+      {
         "type": "note",
         "name": "ALLÉLUIA",
         "ref": "cf. Is 40, 9-10",
@@ -466,6 +474,22 @@
       {
         "type": "song",
         "id": "59296f1ca81dbd54dfde687bd810e1e4679b6b9a"
+      },
+      {
+        "type": "song",
+        "id": "227b66a7866ef80b42ae7919c044bd7216e91bb3"
+      },
+      {
+        "type": "song",
+        "id": "66b913e456365b2f5212fc908687abfa0b09ecee"
+      },
+      {
+        "type": "song",
+        "id": "2ed1a519962dae901232a0e817ddd7d3af24dfff"
+      },
+      {
+        "type": "song",
+        "id": "43a3974701ef382684e32858cb23fbf72b1301e7"
       }
     ]
   }
