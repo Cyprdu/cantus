@@ -923,7 +923,7 @@
             .adash-btn-label { display: none; }
             .adash-form { padding: var(--sp-md); }
             .adash-props { gap: var(--sp-md); }
-            .cover-picker { width: 100%; height: 190px; }
+            .cover-picker, .cover-picker--wide { width: 100%; height: 190px; }
             .adash-code-actions { margin-left: 0; width: 100%; }
             .adash-code-actions .btn { flex: 1 1 130px; min-height: 44px; white-space: nowrap; }
             .adash-savebar .btn { flex: 1; padding: 10px 12px; }
@@ -1127,7 +1127,7 @@
         .cx-choice-btn { min-height: 56px; border: none; border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
         .cx-choice-btn:hover { background: var(--surface-2); }
         .cx-choice-btn:active { transform: scale(.98); }
-        .messe-cover-pick { position: relative; display: flex; align-items: center; justify-content: center; height: 110px; margin-bottom: var(--sp-md); border: 2px dashed var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-2); font-size: 13px; cursor: pointer; overflow: hidden; }
+        .messe-cover-pick { position: relative; display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: var(--sp-md); border: 2px dashed var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-2); font-size: 13px; cursor: pointer; overflow: hidden; }
         .messe-cover-pick:hover { border-color: var(--accent); color: var(--text); }
         .messe-cover-pick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .messe-cover-pick img:not([hidden]) + .messe-cover-pick-hint { position: relative; padding: 4px 10px; border-radius: 20px; background: rgba(0,0,0,.55); color: #fff; }
@@ -1142,7 +1142,35 @@
         .cx .dl-badge .icon { box-sizing: border-box; width: 26px; height: 26px; padding: 5px; border-radius: 8px; background: var(--accent); color: #262626; stroke-width: 2.6; }
         .cx .dl-badge.is-downloaded .icon { background: var(--success); color: #10300e; }
 
+        /* Vignettes de messe, à toutes les tailles : photo de l'église avec le lieu dessus, date et
+           nombre de chants dessous, pastille de téléchargement ronde. */
+        .cx .messe-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+        .cx .messe-tiles .messe-card { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: var(--surface); }
+        .cx .messe-tiles .messe-card:hover { filter: brightness(1.06); }
+        .cx .messe-cover { display: flex; position: relative; aspect-ratio: 16 / 11; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(120% 140% at 20% 0%, #5e4c2c 0%, #3a3329 45%, #2d2d2d 100%); color: rgba(227,176,79,.55); }
+        .cx .messe-cover > .icon { width: 42px; height: 42px; }
+        .cx .messe-cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .cx .messe-place { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 5px; padding: 26px 12px 9px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.78)); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; }
+        .cx .messe-place span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cx .messe-place .icon { width: 14px; height: 14px; flex-shrink: 0; }
+        .cx .messe-tiles .messe-info { flex: 1; padding: 11px 12px 13px; }
+        .cx .messe-tiles .messe-info.has-dl { padding-right: 54px; }
+        .cx .messe-tiles .messe-name { font-family: var(--font-title); font-size: 16px; font-weight: 800; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .cx .messe-tiles .messe-meta { font-size: 12px; margin-top: 3px; }
+        .cx .messe-tiles .messe-actions { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 8px; pointer-events: none; }
+        .cx .messe-tiles .messe-actions > * { pointer-events: auto; }
+        .cx .messe-tiles .messe-actions .btn:not(.dl-badge) { min-width: 38px; width: 38px; min-height: 38px; height: 38px; padding: 0; justify-content: center; border: none; border-radius: 50%; background: rgba(0,0,0,.5); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        .cx .messe-tiles .messe-actions .btn:not(.dl-badge) .icon { width: 17px; height: 17px; margin: 0; }
+        .cx .messe-tiles .messe-actions .btn-label { display: none; }
+        .cx .messe-tiles .messe-actions .dl-badge { position: absolute; right: 4px; bottom: 6px; min-width: 44px; min-height: 44px; padding: 0; background: transparent; }
+        .cx .messe-tiles .messe-actions .dl-badge .icon { width: 30px; height: 30px; padding: 6px; border-radius: 50%; }
+        .cx .cx-section { margin-bottom: 24px; }
+        .cx .cx-section-title { margin: 0 0 12px; font-size: 18px; font-weight: 800; color: var(--text); }
+        @media (min-width: 561px) { .cover-picker--wide { width: 240px; } }
+        .cover-remove { align-self: flex-start; margin-top: 6px; }
+
         @media (min-width: 768px) {
+            .cx .messe-tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
             /* ── En-tête : horloge + grand titre, menu en haut à droite ── */
             .cx header { height: auto; align-items: flex-start; padding: 26px var(--cx-pad) 6px; background: var(--bg); border-bottom: none; }
             .cx header .brand, .cx header .sync-badge, .cx header .header-actions > .btn:not(.cx-menu-btn) { display: none !important; }
@@ -1216,7 +1244,7 @@
             .cx .cat-group-header { min-height: 56px; padding: 0 18px; font-size: 16px; font-weight: 700; }
             .cx .cat-group .cat-group-body-inner { padding: 4px 12px 12px; }
 
-            /* ── Vignettes (playlists : pochette carrée ; messes : bandeau + date) ── */
+            /* ── Vignettes (playlists : pochette carrée) ── */
             .cx .cx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
             .cx .cx-tiles .playlist-card { position: relative; display: block; aspect-ratio: 1; margin: 0; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: var(--surface); }
             .cx .cx-tiles .playlist-card:hover { border: none; filter: brightness(1.06); }
@@ -1227,27 +1255,12 @@
             .cx .cx-tiles .playlist-desc { display: none; }
             .cx .cx-tiles .playlist-meta { margin-top: 3px; font-size: 12px; color: rgba(255,255,255,.82); }
             .cx .cx-tiles .playlist-meta span { color: inherit !important; }
-            .cx .cx-tiles :is(.playlist-actions, .messe-actions) { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 8px; pointer-events: none; }
-            .cx .cx-tiles :is(.playlist-actions, .messe-actions) > * { pointer-events: auto; }
-            .cx .cx-tiles :is(.playlist-actions, .messe-actions) .btn-icon:not(.dl-badge) { min-width: 38px; min-height: 38px; padding: 8px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-            .cx .cx-tiles :is(.playlist-actions, .messe-actions) .dl-badge { position: absolute; right: 6px; bottom: 6px; min-width: 44px; min-height: 44px; padding: 0; background: transparent; }
-            .cx .cx-tiles :is(.playlist-actions, .messe-actions) .dl-badge .icon { width: 30px; height: 30px; padding: 6px; border-radius: 9px; }
+            .cx .cx-tiles .playlist-actions { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 8px; pointer-events: none; }
+            .cx .cx-tiles .playlist-actions > * { pointer-events: auto; }
+            .cx .cx-tiles .playlist-actions .btn-icon:not(.dl-badge) { min-width: 38px; min-height: 38px; padding: 8px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+            .cx .cx-tiles .playlist-actions .dl-badge { position: absolute; right: 6px; bottom: 6px; min-width: 44px; min-height: 44px; padding: 0; background: transparent; }
+            .cx .cx-tiles .playlist-actions .dl-badge .icon { width: 30px; height: 30px; padding: 6px; border-radius: 9px; }
             .cx .cx-tiles .playlist-actions .btn-primary { display: none; }
-
-            .cx .cx-tiles .messe-card { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: var(--surface); min-height: 190px; }
-            .cx .cx-tiles .messe-card:hover { filter: brightness(1.06); }
-            .cx .messe-cover { display: flex; position: relative; height: 112px; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 20% 0%, #5e4c2c 0%, #3a3329 45%, #2d2d2d 100%); color: rgba(227,176,79,.55); }
-            .cx .messe-cover > .icon { width: 46px; height: 46px; }
-            .cx .messe-cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-            .cx .messe-pill { display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 80px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-            .cx .messe-pill .icon { width: 11px; height: 11px; flex-shrink: 0; }
-            .cx .messe-pill { position: absolute; left: 12px; bottom: 10px; padding: 3px 10px; border-radius: 20px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-            .cx .cx-tiles .messe-info { padding: 12px 54px 14px 14px; }
-            .cx .cx-tiles .messe-name { font-family: var(--font-title); font-size: 17px; font-weight: 800; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-            .cx .cx-tiles .messe-meta { font-size: 12px; }
-            .cx .cx-tiles .messe-actions .btn-primary { position: absolute; top: 86px; right: 12px; width: 48px; height: 48px; min-height: 48px; padding: 0 !important; border-radius: 50%; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-            .cx .cx-tiles .messe-actions .btn-primary .icon { width: 18px; height: 18px; margin-left: 2px; }
-            .cx .cx-tiles .messe-actions .btn-primary .btn-label { display: none; }
 
             /* ── Mode Live (choix hôte / rejoindre) : carte façon modale de la maquette ── */
             .cx .live-choice { max-width: 420px; margin: 8vh auto 0; padding: 30px; border-radius: 26px; background: var(--surface); }
@@ -1904,10 +1917,10 @@
         <input type="date" id="new-messe-date" class="input-field" style="margin-bottom: var(--sp-md);">
         <label class="field-label" for="new-messe-location">Lieu</label>
         <input type="text" id="new-messe-location" class="input-field" placeholder="Ex. : Église Saint-Nizier" maxlength="80" style="margin-bottom: var(--sp-md);">
-        <span class="field-label">Image de couverture</span>
+        <span class="field-label">Photo de l'église</span>
         <label class="messe-cover-pick" id="new-messe-cover-pick">
             <img id="new-messe-cover-preview" alt="" hidden>
-            <span class="messe-cover-pick-hint"><svg class="icon"><use href="#ico-image"></use></svg> Choisir une image (facultatif)</span>
+            <span class="messe-cover-pick-hint"><svg class="icon"><use href="#ico-image"></use></svg> <span id="new-messe-cover-hint">Ajouter une photo (facultatif)</span></span>
             <input type="file" accept="image/*" style="display:none" onchange="pickNewMesseCover(event)">
         </label>
         <button class="btn btn-primary" style="width:100%;" onclick="confirmNewMesse()">Créer la messe</button>
@@ -2351,7 +2364,10 @@
             if (!src) return null;
             return it.displayName ? { ...src, name: it.displayName } : { ...src };
         }).filter(Boolean);
-        return { name: pm.label, date: pm.date || null, songs, publicKey: pm.key, code: pm.code };
+        const copy = { name: pm.label, date: pm.date || null, songs, publicKey: pm.key, code: pm.code };
+        if (pm.location) copy.location = pm.location;
+        if (coverUrlOf(pm)) copy.cover = coverUrlOf(pm);
+        return copy;
     }
 
     // Ajoute la copie aux playlists de cet appareil — ou met à jour celle déjà importée (reconnue
@@ -3835,12 +3851,37 @@
         const file = event.target.files[0];
         if (!file || !adashEditor) return;
         try {
-            adashEditor.draft.coverDataUrl = await processCoverImage(file, 600);
+            // Messe : photo de l'église gardée en entier (elle s'affiche en bandeau) ; playlist : carré.
+            adashEditor.draft.coverDataUrl = adashEditor.kind === 'messe'
+                ? await compressImageFile(file, 1000, 0.8)
+                : await processCoverImage(file, 600);
             adashEditor.dirty = true;
             rerenderAdashKeepScroll();
         } catch (e) {
             showToast('Image illisible, essayez un autre fichier.');
         }
+    }
+
+    function adashRemoveCover() {
+        if (!adashEditor) return;
+        Object.assign(adashEditor.draft, { cover: null, coverUrl: null, coverDataUrl: null });
+        adashEditor.dirty = true;
+        rerenderAdashKeepScroll();
+    }
+
+    // Publie la photo choisie (s'il y en a une nouvelle) dans covers/<dossier>/ et la mémorise
+    // aussitôt dans le brouillon : si l'écriture du registre échoue ensuite, un nouvel essai ne
+    // republiera pas la même photo.
+    async function commitDraftCover(d, folder, message) {
+        if (!d.coverDataUrl) return;
+        const coverPath = `${COVERS_PATH}/${folder}/${d.key}-${Date.now().toString(36)}.jpg`;
+        const res = await commitBase64ToGithub(coverPath, d.coverDataUrl.split(',')[1], message);
+        const commitSha = res && res.commit && res.commit.sha;
+        d.cover = coverPath;
+        d.coverUrl = commitSha
+            ? `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${commitSha}/${coverPath.split('/').map(encodeURIComponent).join('/')}`
+            : null;
+        d.coverDataUrl = null;
     }
 
     async function savePublicPlaylistDraft() {
@@ -3866,18 +3907,7 @@
                 d.code = generateCategoryCode(allPublicCodes(previous && previous.code, latest));
             }
 
-            if (d.coverDataUrl) {
-                const coverPath = `${COVERS_PATH}/playlists/${key}-${Date.now().toString(36)}.jpg`;
-                const res = await commitBase64ToGithub(coverPath, d.coverDataUrl.split(',')[1], `Photo de la playlist publique "${name}" via l'application`);
-                const commitSha = res && res.commit && res.commit.sha;
-                // Mémorisé tout de suite : si l'écriture du registre échoue ensuite, un nouvel
-                // essai ne republiera pas la même photo.
-                d.cover = coverPath;
-                d.coverUrl = commitSha
-                    ? `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${commitSha}/${coverPath.split('/').map(encodeURIComponent).join('/')}`
-                    : null;
-                d.coverDataUrl = null;
-            }
+            await commitDraftCover(d, 'playlists', `Photo de la playlist publique "${name}" via l'application`);
 
             const itemOverrides = {};
             d.items.forEach(it => {
@@ -3922,7 +3952,8 @@
         if (!items.length) { showToast('Rien à publier : ces chants ne sont que sur cet appareil.'); return; }
         const code = generateCategoryCode(allPublicCodes());
         const draft = kind === 'messe'
-            ? { key: null, label: src.name, date: src.date || null, code, items }
+            ? { key: null, label: src.name, date: src.date || null, code, location: src.location || '', cover: null, coverUrl: null,
+                coverDataUrl: src.cover && src.cover.startsWith('data:') ? src.cover : null, items }
             : { key: null, label: src.name, code, splitByCategory: !!src.splitByCategory, cover: null, coverUrl: null,
                 coverDataUrl: src.cover && src.cover.startsWith('data:') ? src.cover : null, items };
         openAdminDashboard(kind === 'messe' ? 'messes' : 'playlists');
@@ -3993,7 +4024,7 @@
 
     /* ─── MESSES PUBLIQUES ───
        Même logique que les playlists publiques. Format de public_messes.json : { key, label,
-       date: 'YYYY-MM-DD'|null, code: string|null, items: [{ type: 'song', id, displayName? } |
+       date: 'YYYY-MM-DD'|null, code: string|null, location?, cover?, coverUrl?, items: [{ type: 'song', id, displayName? } |
        { type: 'note', name, ref?, content }] } — l'ordre des éléments EST le déroulé. */
     async function persistPublicMessesChange(newList, message) {
         await commitTextToGithub('public_messes.json', JSON.stringify(newList, null, 2), message);
@@ -4007,11 +4038,11 @@
             const noteCount = items.length - songCount;
             return `
             <div class="adash-row adash-row--click" onclick="openAdashMesseEditor('${m.key}')">
-                <div class="adash-row-thumb"><svg class="icon"><use href="#ico-cal"/></svg></div>
+                <div class="adash-row-thumb">${coverUrlOf(m) ? `<img src="${escHtml(coverUrlOf(m))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<svg class="icon"><use href="#ico-cal"/></svg></div>
                 <div class="adash-row-main">
                     <div class="adash-row-title">${escHtml(m.label)}</div>
                     <div class="adash-row-sub">
-                        <span class="adash-meta">${songCount} chant${songCount > 1 ? 's' : ''}${noteCount ? ` · ${noteCount} note${noteCount > 1 ? 's' : ''}` : ''}</span>
+                        <span class="adash-meta">${songCount} chant${songCount > 1 ? 's' : ''}${noteCount ? ` · ${noteCount} note${noteCount > 1 ? 's' : ''}` : ''}${m.location ? ` · ${escHtml(m.location)}` : ''}</span>
                     </div>
                     <div class="adash-row-sub">${codeChipsHtml(m.code)}</div>
                 </div>
@@ -4046,12 +4077,13 @@
         let draft;
         if (key === '__new__') {
             const today = new Date().toISOString().slice(0, 10);
-            draft = { key: null, label: formatMesseDateLabel(today), date: today, code: generateCategoryCode(allPublicCodes()), items: [] };
+            draft = { key: null, label: formatMesseDateLabel(today), date: today, code: generateCategoryCode(allPublicCodes()), location: '', cover: null, coverUrl: null, coverDataUrl: null, items: [] };
         } else {
             const m = PUBLIC_MESSES.find(x => x.key === key);
             if (!m) return;
             draft = {
                 key: m.key, label: m.label, date: m.date || null, code: m.code || generateCategoryCode(allPublicCodes()),
+                location: m.location || '', cover: m.cover || null, coverUrl: m.coverUrl || null, coverDataUrl: null,
                 items: (m.items || []).map(it => {
                     if (it.type === 'note') return { type: 'note', name: it.name, ref: it.ref || '', content: it.content || '' };
                     const src = state.songs.find(s => s.id === it.id);
@@ -4081,6 +4113,7 @@
 
     function renderAdashMesseEditor() {
         const ed = adashEditor, d = ed.draft;
+        const coverSrc = d.coverDataUrl || coverUrlOf(d);
         return `
             <div class="adash-editor-head">
                 <button class="btn btn-ghost" onclick="adashCloseEditor()">
@@ -4098,6 +4131,22 @@
                     <div class="adash-props-fields" style="flex: 0 1 240px;">
                         <label class="field-label" for="adash-me-date">Date</label>
                         <input type="date" id="adash-me-date" class="input-field" value="${escHtml(d.date || '')}" onchange="adashMesseDateChanged(this.value)">
+                    </div>
+                </div>
+                <div class="adash-props" style="margin-top: var(--sp-md);">
+                    <label class="cover-picker cover-picker--wide ${coverSrc ? 'has-img' : ''}" title="Photo de l'église">
+                        ${coverSrc ? `<img src="${escHtml(coverSrc)}" alt="">` : ''}
+                        <span class="cover-picker-label">
+                            <svg class="icon"><use href="#ico-image"/></svg>
+                            ${coverSrc ? 'Changer la photo' : "Ajouter une photo de l'église"}
+                        </span>
+                        <input type="file" accept="image/*" style="display:none" onchange="adashPickCover(event)">
+                    </label>
+                    <div class="adash-props-fields">
+                        <label class="field-label" for="adash-me-location">Lieu</label>
+                        <input type="text" id="adash-me-location" class="input-field" value="${escHtml(d.location || '')}" placeholder="Ex. : Église Saint-Nizier" maxlength="80" oninput="adashEditor.draft.location = this.value; adashEditor.dirty = true;">
+                        <p class="settings-note">La photo (facultative) et le lieu s'affichent sur la vignette de la messe chez tous ceux qui l'importent.</p>
+                        ${coverSrc ? '<button type="button" class="btn btn-ghost cover-remove" onclick="adashRemoveCover()">Retirer la photo</button>' : ''}
                     </div>
                 </div>
                 <p class="settings-note">La date permet d'ajouter en un geste les lectures du jour (AELF) via « Note ou lecture ».</p>
@@ -4145,11 +4194,14 @@
         }
         const entry = {
             key, label: name, date: d.date || null, code: d.code,
+            ...((d.location || '').trim() ? { location: d.location.trim() } : {}),
             items: d.items.map(it => it.type === 'note'
                 ? { type: 'note', name: it.name, ref: it.ref || '', content: it.content || '' }
                 : (it.displayName ? { type: 'song', id: it.id, displayName: it.displayName } : { type: 'song', id: it.id }))
         };
         try {
+            await commitDraftCover(d, 'messes', `Photo de la messe publique "${name}" via l'application`);
+            if (d.cover) { entry.cover = d.cover; entry.coverUrl = d.coverUrl || null; }
             const exists = !!previous;
             const updated = exists ? latest.map(m => m.key === key ? entry : m) : [...latest, entry];
             await persistPublicMessesChange(updated, `${exists ? 'Modifie' : 'Ajoute'} la messe publique "${name}" via l'application`);
@@ -6350,7 +6402,7 @@
                 <div id="history-list">${renderHistoryList(history)}</div>`;
         } else if (v === 'planner') {
             c.innerHTML = `
-                ${cxToolbar('messe', 'Rechercher une messe', 'messes-list')}
+                ${cxToolbar('messe', 'Rechercher une messe ou un lieu', 'messes-list')}
                 <div class="planner-header cx-replaced">
                     <button class="btn btn-primary" onclick="newMesse()">
                         <svg class="icon"><use href="#ico-plus"/></svg>
@@ -6455,11 +6507,11 @@
 
     // Sections titrées de vignettes (« Playlists publiques » / « Mes playlists »…). Une section
     // vide est omise ; si les deux le sont, on ne devrait pas être ici (état vide géré avant).
-    function cxSections(sections, card) {
+    function cxSections(sections, card, gridClass = 'cx-tiles') {
         return sections.filter(([, items]) => items.length).map(([title, items]) => `
             <section class="cx-section">
                 <h2 class="cx-section-title">${escHtml(title)}</h2>
-                <div class="cx-tiles">${items.map(card).join('')}</div>
+                <div class="${gridClass}">${items.map(card).join('')}</div>
             </section>`).join('');
     }
 
@@ -6484,8 +6536,9 @@
         const list = document.getElementById(listId);
         if (!list) return;
         list.querySelectorAll('.playlist-card, .messe-card').forEach(card => {
-            const name = card.querySelector('.playlist-name, .messe-name');
-            card.style.display = !q || normalizeSearch(name ? name.textContent : '').includes(q) ? '' : 'none';
+            const name = card.querySelector('.playlist-name');
+            const text = card.dataset.search || (name ? name.textContent : '');
+            card.style.display = !q || normalizeSearch(text).includes(q) ? '' : 'none';
         });
         list.querySelectorAll('.cx-section').forEach(sec => {
             sec.style.display = [...sec.querySelectorAll('.playlist-card, .messe-card')].some(c => c.style.display !== 'none') ? '' : 'none';
@@ -6710,16 +6763,24 @@
             if (fa !== fb) return fa ? -1 : 1;
             return fa ? da.localeCompare(db) : db.localeCompare(da);
         });
-        const card = ([m, i]) => `
-            <div class="messe-card" onclick="editMesse(${i})">
-                <div class="messe-cover" aria-hidden="true">
-                    ${m.cover ? `<img src="${escHtml(m.cover)}" alt="" loading="lazy" onerror="this.remove()">` : '<svg class="icon"><use href="#ico-cal"/></svg>'}
-                    ${m.location ? `<span class="messe-pill"><svg class="icon"><use href="#ico-pin"/></svg>${escHtml(m.location)}</span>`
-                      : (m.date ? `<span class="messe-pill">${escHtml(cxFormatDate(m.date))}</span>` : '')}
+        const cx = document.documentElement.classList.contains('cx');
+        const card = ([m, i]) => {
+            // Vignette : la date fait le titre, sauf si la messe porte un nom à elle.
+            const date = m.date ? cxFormatDate(m.date) : '';
+            const autoName = !!m.date && m.name === formatMesseDateLabel(m.date);
+            const title = cx && autoName ? date : m.name;
+            const n = m.songs.filter(it => it.type !== 'note').length;
+            const meta = [title !== date ? date : '', `${n} chant${n > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
+            return `
+            <div class="messe-card" data-search="${escHtml([m.name, date, m.location].filter(Boolean).join(' '))}" onclick="editMesse(${i})">
+                <div class="messe-cover">
+                    <svg class="icon" aria-hidden="true"><use href="#ico-cal"/></svg>
+                    ${m.cover ? `<img src="${escHtml(m.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+                    ${m.location ? `<div class="messe-place"><svg class="icon" aria-hidden="true"><use href="#ico-pin"/></svg><span>${escHtml(m.location)}</span></div>` : ''}
                 </div>
-                <div class="messe-info">
-                    <div class="messe-name">${escHtml(m.name)}</div>
-                    <div class="messe-meta">${m.location && m.date ? `${escHtml(cxFormatDate(m.date))} · ` : ''}${m.songs.length} élément${m.songs.length !== 1 ? 's' : ''}${m.publicKey ? ' · <span style="color:var(--accent);">Publique</span>' : ''}</div>
+                <div class="messe-info ${settings.offlineMode ? 'has-dl' : ''}">
+                    <div class="messe-name">${escHtml(title)}</div>
+                    <div class="messe-meta">${meta}${!cx && m.publicKey ? ' · <span style="color:var(--accent);">Publique</span>' : ''}</div>
                 </div>
                 <div class="messe-actions" onclick="event.stopPropagation()">
                     ${settings.offlineMode ? `
@@ -6735,12 +6796,13 @@
                     </button>
                 </div>
             </div>`;
+        };
         const pairs = order.map(i => [state.messes[i], i]);
-        if (!cxWide()) return pairs.map(card).join('');
+        if (!cx) return pairs.map(card).join('');
         return cxSections([
             ['Messes publiques', pairs.filter(([m]) => m.publicKey)],
-            ['Mes messes', pairs.filter(([m]) => !m.publicKey)]
-        ], card);
+            ['Messes privées', pairs.filter(([m]) => !m.publicKey)]
+        ], card, 'messe-tiles');
     }
 
     function emptyState(iconId, message) {
@@ -7770,6 +7832,7 @@
         newMesseCover = null;
         const prev = document.getElementById('new-messe-cover-preview');
         prev.hidden = true; prev.removeAttribute('src');
+        document.getElementById('new-messe-cover-hint').textContent = 'Ajouter une photo (facultatif)';
         document.getElementById('new-messe-modal').classList.add('open');
     }
 
@@ -7803,6 +7866,7 @@
             newMesseCover = await compressImageFile(file);
             const prev = document.getElementById('new-messe-cover-preview');
             prev.src = newMesseCover; prev.hidden = false;
+            document.getElementById('new-messe-cover-hint').textContent = 'Changer la photo';
         } catch (e) { showToast("Impossible de lire cette image."); }
     }
 
@@ -7824,7 +7888,19 @@
             saveMesses();
             const img = document.getElementById('messe-cover-edit-img');
             if (img) { img.src = m.cover; img.hidden = false; }
+            const rm = document.getElementById('messe-cover-remove');
+            if (rm) rm.style.display = '';
         } catch (e) { showToast("Impossible de lire cette image."); }
+    }
+
+    function removeMesseCover(idx) {
+        const m = state.messes[idx];
+        if (!m) return;
+        delete m.cover;
+        saveMesses();
+        const img = document.getElementById('messe-cover-edit-img');
+        if (img) { img.removeAttribute('src'); img.hidden = true; }
+        document.getElementById('messe-cover-remove').style.display = 'none';
     }
 
     function closeNewMesseModal() {
@@ -7925,6 +8001,7 @@
                     <div class="playlist-props-inputs">
                         <label class="field-label" for="messe-location-input" style="margin:0;">Lieu</label>
                         <input type="text" id="messe-location-input" class="input-field" value="${escHtml(m.location || '')}" placeholder="Ex. : Église Saint-Nizier" maxlength="80" onchange="updateMesseLocation(${idx}, this.value)">
+                        <button type="button" id="messe-cover-remove" class="btn btn-ghost cover-remove" style="${m.cover ? '' : 'display:none;'}" onclick="removeMesseCover(${idx})">Retirer la photo</button>
                     </div>
                 </div>
                 ${messeToolsHtml(idx)}
@@ -7965,7 +8042,12 @@
     }
 
     function saveMesses() {
-        localStorage.setItem('cantus_messes', JSON.stringify(state.messes));
+        try {
+            localStorage.setItem('cantus_messes', JSON.stringify(state.messes));
+        } catch (e) {
+            if (e.name !== 'QuotaExceededError') throw e;
+            alert("Mémoire de l'appareil pleine : la messe n'a pas pu être enregistrée. Retirez une photo de couverture ou une ancienne messe.");
+        }
     }
 
     function deleteMesse(i) {
