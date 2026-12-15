@@ -376,6 +376,7 @@
         .modal-card p { font-size: 13px; color: var(--text-2); margin: 0 0 var(--sp-lg); }
         #qr-code-img { display: block; margin: 0 auto var(--sp-lg); padding: 12px; background: #fff; border-radius: var(--r-md); max-width: 220px; width: 100%; }
         .modal-actions { display: flex; flex-direction: column; gap: var(--sp-sm); }
+        .modal-actions .btn[hidden] { display: none; }
         .file-input-hidden { display: none; }
 
         /* ─── EMPTY STATES ─── */
@@ -1473,14 +1474,18 @@
 <div id="export-modal">
     <div class="modal-card">
         <h3 id="export-title">Exporter</h3>
-        <p>Scannez le QR Code ou copiez le lien sur la tablette cible.</p>
+        <p id="export-hint">Scannez le QR Code ou copiez le lien sur la tablette cible.</p>
         <canvas id="qr-code-img"></canvas>
         <div class="modal-actions">
-            <button class="btn btn-primary" onclick="copyExportLink()" aria-label="Copier le lien">
+            <button class="btn btn-primary" id="export-send-btn" onclick="sendExportLink()" aria-label="Envoyer le lien" hidden>
+                <svg class="icon"><use href="#ico-share"></use></svg>
+                Envoyer le lien
+            </button>
+            <button class="btn btn-primary" id="export-copy-btn" onclick="copyExportLink()" aria-label="Copier le lien">
                 <svg class="icon"><use href="#ico-link"></use></svg>
                 Copier le lien
             </button>
-            <button class="btn btn-ghost" onclick="downloadExportFile()" aria-label="Télécharger JSON">
+            <button class="btn btn-ghost" id="export-json-btn" onclick="downloadExportFile()" aria-label="Télécharger JSON">
                 <svg class="icon"><use href="#ico-download"></use></svg>
                 Télécharger .json
             </button>
@@ -2343,7 +2348,7 @@
             if (!src) return null;
             return it.displayName ? { ...src, name: it.displayName } : { ...src };
         }).filter(Boolean);
-        return { name: pm.label, date: pm.date || null, songs, publicKey: pm.key };
+        return { name: pm.label, date: pm.date || null, songs, publicKey: pm.key, code: pm.code };
     }
 
     // Ajoute la copie aux playlists de cet appareil — ou met à jour celle déjà importée (reconnue
@@ -3046,8 +3051,12 @@
     // Lien direct d'import (ouvre l'app et importe la playlist ou la messe automatiquement, voir
     // le traitement de ?code=… dans init()) — pratique à coller dans un message plutôt que de
     // faire recopier le code à la main.
+    function publicLinkOf(code) {
+        return window.location.origin + window.location.pathname + '?code=' + code;
+    }
+
     function copyPublicLink(code) {
-        const url = window.location.origin + window.location.pathname + '?code=' + code;
+        const url = publicLinkOf(code);
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(url).then(() => showToast('Lien copié.')).catch(() => showToast(url));
         } else {
@@ -5650,8 +5659,12 @@
                         : ' Astuce : ouvrez ce lien depuis l\'application installée la prochaine fois, pour une expérience plus fluide.';
                     showToast(`${result.kind === 'messe' ? 'Messe' : 'Playlist'} « ${result.entry.label} » importée !${standaloneHint}`);
                     showView(result.kind === 'messe' ? 'planner' : 'playlist');
+                    // Une messe s'ouvre directement sur son déroulé.
+                    if (result.kind === 'messe') editMesse(state.messes.findIndex(m => m.publicKey === result.entry.key));
                 } else {
-                    alert(result.error || "Échec de l'import.");
+                    alert(publicRegistriesFresh
+                        ? (result.error || "Échec de l'import.")
+                        : "Impossible de vérifier ce lien : vérifiez la connexion, puis ouvrez-le à nouveau.");
                 }
             }
             // Playlists/messes publiques importées : remises à jour d'après le registre.
@@ -6700,10 +6713,9 @@
                     <button class="btn btn-icon dl-badge ${isCollectionFullyDownloaded(m) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('messe', ${i}, event)" title="${isCollectionFullyDownloaded(m) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
                         <svg class="icon"><use href="${isCollectionFullyDownloaded(m) ? '#ico-check' : '#ico-download'}"/></svg>
                     </button>` : ''}
-                    ${m.publicKey ? '' : `
-                    <button class="btn btn-icon" onclick="openExportModal(${i})" title="Partager" aria-label="Partager">
+                    <button class="btn btn-icon" onclick="${m.publicKey ? 'sharePublicMesse' : 'openExportModal'}(${i})" title="Partager" aria-label="Partager">
                         <svg class="icon"><use href="#ico-share"/></svg>
-                    </button>`}
+                    </button>
                     <button class="btn btn-primary" onclick="startPerformance(state.messes[${i}].songs)" title="Lancer la messe" aria-label="Lancer" style="padding:9px 14px;">
                         <svg class="icon icon-sm"><use href="#ico-play"/></svg>
                         <span class="btn-label">Lancer</span>
@@ -7934,6 +7946,7 @@
                 ${tool('ico-live', 'Mode Live', `startLiveWithCollection('m${idx}')`)}
                 ${tool('ico-file-down', 'Partitions PDF', `downloadMessePdf(${idx}, this)`)}
                 ${tool('ico-file', 'Feuille de chants', `openSheetEditor(${idx})`)}
+                ${tool('ico-share', 'Partager', `${m.publicKey ? 'sharePublicMesse' : 'openExportModal'}(${idx})`)}
                 ${isAdminActive() && !m.publicKey ? tool('ico-globe', 'Rendre publique', `publishLocalCollection('messe', ${idx})`) : ''}
             </div>`;
     }
@@ -10289,12 +10302,39 @@
         const baseUrl     = window.location.href.split('?')[0];
         const url         = baseUrl + '?import=' + compressed;
 
-        state.exportUrlCache  = url;
-        state.exportJsonCache = jsonString;
+        showExportModal({ title: messe.name, url, json: jsonString });
+    }
 
-        document.getElementById('export-title').textContent = escHtml(messe.name);
-        const modal = document.getElementById('export-modal');
-        modal.classList.add('open');
+    // Messe publique : le lien ne contient que son code (?code=…, voir init()). Celui qui l'ouvre
+    // reçoit donc une copie qui continue de suivre les modifications des admins, au lieu d'une
+    // photo figée du déroulé — d'où l'absence du fichier .json ici.
+    function sharePublicMesse(idx) {
+        const m = state.messes[idx];
+        if (!m) return;
+        const entry = PUBLIC_MESSES.find(x => x.key === m.publicKey);
+        const code = (entry && entry.code) || m.code;
+        if (!code) { showToast('Partage indisponible pour le moment : vérifiez la connexion, puis réessayez.'); return; }
+        showExportModal({
+            title: m.name,
+            url:   publicLinkOf(code),
+            hint:  `Le lien ajoute la messe automatiquement. Code : ${code}`,
+            text:  `${m.name} dans Cantus (code ${code} dans « Importer » si l'application est déjà installée)`
+        });
+    }
+
+    // Fenêtre de partage commune. Sans `json`, le téléchargement du fichier n'est pas proposé.
+    function showExportModal({ title, url, json = null, hint = null, text = null }) {
+        state.exportUrlCache   = url;
+        state.exportJsonCache  = json;
+        state.exportShareCache = { title, text: text || title, url };
+
+        document.getElementById('export-title').textContent = title;
+        document.getElementById('export-hint').textContent = hint || 'Scannez le QR Code ou copiez le lien sur la tablette cible.';
+        // Feuille de partage du système (WhatsApp, SMS…) quand l'appareil en a une.
+        document.getElementById('export-send-btn').hidden = !navigator.share;
+        document.getElementById('export-copy-btn').className = 'btn ' + (navigator.share ? 'btn-ghost' : 'btn-primary');
+        document.getElementById('export-json-btn').hidden = !json;
+        document.getElementById('export-modal').classList.add('open');
 
         new QRious({
             element: document.getElementById('qr-code-img'),
@@ -10302,6 +10342,14 @@
             size:    220,
             level:   'L'
         });
+    }
+
+    async function sendExportLink() {
+        try {
+            await navigator.share(state.exportShareCache);
+        } catch (e) {
+            if (e.name !== 'AbortError') copyExportLink(); // AbortError : partage annulé
+        }
     }
 
     function closeModal() {
@@ -10658,19 +10706,7 @@
         const baseUrl     = window.location.href.split('?')[0];
         const url         = baseUrl + '?importPl=' + compressed;
 
-        state.exportUrlCache  = url;
-        state.exportJsonCache = jsonString;
-
-        document.getElementById('export-title').textContent = escHtml(pl.name);
-        const modal = document.getElementById('export-modal');
-        modal.classList.add('open');
-
-        new QRious({
-            element: document.getElementById('qr-code-img'),
-            value:   url,
-            size:    220,
-            level:   'L'
-        });
+        showExportModal({ title: pl.name, url, json: jsonString });
     }
 
     /* ══════════════════════════════════════════
