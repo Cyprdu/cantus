@@ -424,5 +424,49 @@
         "id": "65be45c223de7ed75970666d080b2a47457f7f0a"
       }
     ]
+  },
+  {
+    "key": "messe_rorate_mercredi_16_decembre_2026",
+    "label": "Messe Rorate – Mercredi 16 décembre 2026",
+    "date": "2026-12-16",
+    "code": "26582092",
+    "items": [
+      {
+        "type": "song",
+        "id": "d82d984b3a7e941a1626d7e8ebc8f755665e7bc9"
+      },
+      {
+        "type": "note",
+        "name": "PREMIÈRE LECTURE",
+        "ref": "Is 45, 6b-8.18.21b-25",
+        "content": "« Je suis le Seigneur, il n’en est pas d’autre : je façonne la lumière et je crée les ténèbres, je fais la paix et je crée le malheur. C’est moi, le Seigneur, qui fais tout cela. Cieux, distillez d’en haut votre rosée, que, des nuages, pleuve la justice, que la terre s’ouvre, produise le salut, et qu’alors germe aussi la justice. Moi, le Seigneur, je crée tout cela. »\n\nAinsi parle le Seigneur, le Créateur des cieux, lui, le Dieu qui fit la terre et la façonna, lui qui l’affermit, qui l’a créée, non pas comme un lieu vide, mais qui l’a façonnée pour être habitée : « Je suis le Seigneur : il n’en est pas d’autre ! N’est-ce pas moi, le Seigneur ? Hors moi, pas de Dieu ; de Dieu juste et sauveur, pas d’autre que moi ! Tournez-vous vers moi : vous serez sauvés, tous les lointains de la terre ! Oui, je suis Dieu : il n’en est pas d’autre ! Je le jure par moi-même ! De ma bouche sort la justice, la parole irrévocable. Devant moi, tout genou fléchira, toute langue en fera le serment : Par le Seigneur seulement – dira-t-elle de moi – la justice et la force ! »\n\nJusqu’à lui viendront, couverts de honte, tous ceux qui s’enflammaient contre lui. Elle obtiendra, par le Seigneur, justice et louange, toute la descendance d’Israël.\n\n– Parole du Seigneur."
+      },
+      {
+        "type": "note",
+        "name": "PSAUME",
+        "ref": "Ps 84 (85), 9ab.10, 11-12, 13-14",
+        "content": "Ciel, répands ta rosée ! Nuées, faites pleuvoir le juste !\n\nJ’écoute : que dira le Seigneur Dieu ? Ce qu’il dit, c’est la paix pour son peuple et ses fidèles. Son salut est proche de ceux qui le craignent, et la gloire habitera notre terre.\n\nAmour et vérité se rencontrent, justice et paix s’embrassent ; la vérité germera de la terre et du ciel se penchera la justice.\n\nLe Seigneur donnera ses bienfaits, et notre terre donnera son fruit. La justice marchera devant lui, et ses pas traceront le chemin."
+      },
+      {
+        "type": "song",
+        "id": "1c82818f92bbbd0d740a32007fde66e656e3ab2d"
+      },
+      {
+        "type": "note",
+        "name": "ALLÉLUIA",
+        "ref": "cf. Is 40, 9-10",
+        "content": "Alléluia, Alléluia. Élève la voix, toi qui portes la Bonne Nouvelle ! Voici le Seigneur Dieu : il vient avec puissance. Alléluia."
+      },
+      {
+        "type": "note",
+        "name": "ÉVANGILE",
+        "ref": "Lc 7, 18b-23",
+        "content": "En ce temps-là, Jean le Baptiste appela deux de ses disciples et les envoya demander au Seigneur : « Es-tu celui qui doit venir, ou devons-nous en attendre un autre ? » Arrivés près de Jésus, ils lui dirent : « Jean le Baptiste nous a envoyés te demander : Es-tu celui qui doit venir, ou devons-nous en attendre un autre ? »\n\nÀ cette heure-là, Jésus guérit beaucoup de gens de leurs maladies, de leurs infirmités et des esprits mauvais dont ils étaient affligés, et à beaucoup d’aveugles, il accorda de voir. Puis il répondit aux envoyés : « Allez annoncer à Jean ce que vous avez vu et entendu : les aveugles retrouvent la vue, les boiteux marchent, les lépreux sont purifiés, les sourds entendent, les morts ressuscitent, les pauvres reçoivent la Bonne Nouvelle. Heureux celui qui ne trébuchera pas à cause de moi ! »\n\n– Acclamons la Parole de Dieu."
+      },
+      {
+        "type": "song",
+        "id": "59296f1ca81dbd54dfde687bd810e1e4679b6b9a"
+      }
+    ]
   }
 ]
