@@ -430,6 +430,7 @@
     "label": "Messe Rorate – Mercredi 16 décembre 2026",
     "date": "2026-12-16",
     "code": "26582092",
+    "location": "Église Saint-Nizier",
     "items": [
       {
         "type": "song",
@@ -495,6 +496,8 @@
         "type": "song",
         "id": "6d275deb5ebe75766296179a79a261cd54b8c25a"
       }
-    ]
+    ],
+    "cover": "covers/messes/messe_rorate_mercredi_16_decembre_2026-mxokfolu.jpg",
+    "coverUrl": "https://raw.githubusercontent.com/Cyprdu/cantus/3da31b45615829336a8596526bc1a2e98745674a/covers/messes/messe_rorate_mercredi_16_decembre_2026-mxokfolu.jpg"
   }
 ]
