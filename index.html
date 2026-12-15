@@ -2338,7 +2338,7 @@
             const override = overrides[id];
             return override && override.displayName ? { ...src, name: override.displayName } : { ...src };
         }).filter(Boolean);
-        return { name: pl.label, description: '', cover: coverUrlOf(pl), splitByCategory: !!pl.splitByCategory, songs, isPlaylist: true, publicKey: pl.key };
+        return { name: pl.label, description: '', cover: coverUrlOf(pl), splitByCategory: !!pl.splitByCategory, songs, isPlaylist: true, publicKey: pl.key, code: pl.code };
     }
 
     function buildPublicMesseCopy(pm) {
@@ -5659,8 +5659,10 @@
                         : ' Astuce : ouvrez ce lien depuis l\'application installée la prochaine fois, pour une expérience plus fluide.';
                     showToast(`${result.kind === 'messe' ? 'Messe' : 'Playlist'} « ${result.entry.label} » importée !${standaloneHint}`);
                     showView(result.kind === 'messe' ? 'planner' : 'playlist');
-                    // Une messe s'ouvre directement sur son déroulé.
-                    if (result.kind === 'messe') editMesse(state.messes.findIndex(m => m.publicKey === result.entry.key));
+                    // On ouvre directement le contenu reçu plutôt que la liste.
+                    const received = x => x.publicKey === result.entry.key;
+                    if (result.kind === 'messe') editMesse(state.messes.findIndex(received));
+                    else viewPlaylist(state.playlists.findIndex(received));
                 } else {
                     alert(publicRegistriesFresh
                         ? (result.error || "Échec de l'import.")
@@ -6713,7 +6715,7 @@
                     <button class="btn btn-icon dl-badge ${isCollectionFullyDownloaded(m) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('messe', ${i}, event)" title="${isCollectionFullyDownloaded(m) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
                         <svg class="icon"><use href="${isCollectionFullyDownloaded(m) ? '#ico-check' : '#ico-download'}"/></svg>
                     </button>` : ''}
-                    <button class="btn btn-icon" onclick="${m.publicKey ? 'sharePublicMesse' : 'openExportModal'}(${i})" title="Partager" aria-label="Partager">
+                    <button class="btn btn-icon" onclick="${m.publicKey ? `sharePublic('messe', ${i})` : `openExportModal(${i})`}" title="Partager" aria-label="Partager">
                         <svg class="icon"><use href="#ico-share"/></svg>
                     </button>
                     <button class="btn btn-primary" onclick="startPerformance(state.messes[${i}].songs)" title="Lancer la messe" aria-label="Lancer" style="padding:9px 14px;">
@@ -7946,7 +7948,7 @@
                 ${tool('ico-live', 'Mode Live', `startLiveWithCollection('m${idx}')`)}
                 ${tool('ico-file-down', 'Partitions PDF', `downloadMessePdf(${idx}, this)`)}
                 ${tool('ico-file', 'Feuille de chants', `openSheetEditor(${idx})`)}
-                ${tool('ico-share', 'Partager', `${m.publicKey ? 'sharePublicMesse' : 'openExportModal'}(${idx})`)}
+                ${tool('ico-share', 'Partager', m.publicKey ? `sharePublic('messe', ${idx})` : `openExportModal(${idx})`)}
                 ${isAdminActive() && !m.publicKey ? tool('ico-globe', 'Rendre publique', `publishLocalCollection('messe', ${idx})`) : ''}
             </div>`;
     }
@@ -10305,19 +10307,20 @@
         showExportModal({ title: messe.name, url, json: jsonString });
     }
 
-    // Messe publique : le lien ne contient que son code (?code=…, voir init()). Celui qui l'ouvre
+    // Messe ou playlist publique : le lien ne contient que son code (?code=…, voir init()). Celui qui l'ouvre
     // reçoit donc une copie qui continue de suivre les modifications des admins, au lieu d'une
     // photo figée du déroulé — d'où l'absence du fichier .json ici.
-    function sharePublicMesse(idx) {
-        const m = state.messes[idx];
+    function sharePublic(kind, idx) {
+        const isMesse = kind === 'messe';
+        const m = (isMesse ? state.messes : state.playlists)[idx];
         if (!m) return;
-        const entry = PUBLIC_MESSES.find(x => x.key === m.publicKey);
+        const entry = (isMesse ? PUBLIC_MESSES : PUBLIC_PLAYLISTS).find(x => x.key === m.publicKey);
         const code = (entry && entry.code) || m.code;
         if (!code) { showToast('Partage indisponible pour le moment : vérifiez la connexion, puis réessayez.'); return; }
         showExportModal({
             title: m.name,
             url:   publicLinkOf(code),
-            hint:  `Le lien ajoute la messe automatiquement. Code : ${code}`,
+            hint:  `Le lien ajoute la ${kind} automatiquement. Code : ${code}`,
             text:  `${m.name} dans Cantus (code ${code} dans « Importer » si l'application est déjà installée)`
         });
     }
@@ -10434,10 +10437,10 @@
                     <button class="btn btn-icon dl-badge ${isCollectionFullyDownloaded(p) ? 'is-downloaded' : ''}" onclick="toggleCollectionDownload('playlist', ${i}, event)" title="${isCollectionFullyDownloaded(p) ? 'Téléchargée — retirer' : 'Télécharger pour le hors-ligne'}" aria-label="Téléchargement">
                         <svg class="icon"><use href="${isCollectionFullyDownloaded(p) ? '#ico-check' : '#ico-download'}"/></svg>
                     </button>` : ''}
-                    ${p.publicKey ? '' : `
-                    <button class="btn btn-icon" onclick="openExportPlaylistModal(${i})" title="Partager" aria-label="Partager">
+                    <button class="btn btn-icon" onclick="${p.publicKey ? `sharePublic('playlist', ${i})` : `openExportPlaylistModal(${i})`}" title="Partager" aria-label="Partager">
                         <svg class="icon"><use href="#ico-share"/></svg>
                     </button>
+                    ${p.publicKey ? '' : `
                     <button class="btn btn-icon" onclick="editPlaylist(${i})" title="Modifier" aria-label="Modifier">
                         <svg class="icon"><use href="#ico-edit"/></svg>
                     </button>`}
@@ -10531,6 +10534,7 @@
                 ${p.songs.length ? `<button class="btn btn-primary" onclick="startPerformance(state.playlists[${idx}].songs)"><svg class="icon icon-sm"><use href="#ico-play"/></svg><span>Lancer</span></button>` : ''}
                 ${p.publicKey ? '' : `<button class="btn btn-ghost" onclick="editPlaylist(${idx})"><svg class="icon icon-sm"><use href="#ico-edit"/></svg><span>Modifier</span></button>`}
                 <button class="btn btn-ghost" onclick="startLiveWithCollection('p${idx}')"><svg class="icon icon-sm"><use href="#ico-live"/></svg><span>Mode Live</span></button>
+                <button class="btn btn-ghost" onclick="${p.publicKey ? `sharePublic('playlist', ${idx})` : `openExportPlaylistModal(${idx})`}"><svg class="icon icon-sm"><use href="#ico-share"/></svg><span>Partager</span></button>
                 ${isAdminActive() && !p.publicKey ? `<button class="btn btn-ghost" onclick="publishLocalCollection('playlist', ${idx})"><svg class="icon icon-sm"><use href="#ico-globe"/></svg><span>Rendre publique</span></button>` : ''}
             </div>
             <div id="pl-songs-list">${renderPlaylistSongs(p)}</div>
