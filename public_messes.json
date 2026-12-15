@@ -354,6 +354,7 @@
     "label": "Dimanche 6 décembre 2026",
     "date": "2026-12-06",
     "code": "88122955",
+    "location": "Église Saint-Nizier",
     "items": [
       {
         "type": "song",
@@ -423,7 +424,9 @@
         "type": "song",
         "id": "65be45c223de7ed75970666d080b2a47457f7f0a"
       }
-    ]
+    ],
+    "cover": "covers/messes/dimanche_6_decembre_2026-mxokgxi2.jpg",
+    "coverUrl": "https://raw.githubusercontent.com/Cyprdu/cantus/b4ddc7e0d70f56fdd2c4caa8962a86eb8f935abf/covers/messes/dimanche_6_decembre_2026-mxokgxi2.jpg"
   },
   {
     "key": "messe_rorate_mercredi_16_decembre_2026",
