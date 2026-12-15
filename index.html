@@ -2217,7 +2217,7 @@
 
     // Registre des playlists publiques (public_playlists.json, écrit sur GitHub par le tableau de
     // bord admin) : { key, label, code, cover, coverUrl, splitByCategory, songIds: [...],
-    // itemOverrides: {songId:{displayName}} }. Chaque playlist publique a un code à 8 chiffres,
+    // itemOverrides: {songId:{displayName, category}} }. Chaque playlist publique a un code à 8 chiffres,
     // seul moyen de l'importer. Les copies importées se synchronisent toutes seules (applyPublicSync).
     let PUBLIC_PLAYLISTS = [];
     // Même principe pour les messes (public_messes.json) : { key, label, date, code, items: [...] }.
@@ -2336,7 +2336,10 @@
             const src = state.songs.find(s => s.id === id);
             if (!src) return null;
             const override = overrides[id];
-            return override && override.displayName ? { ...src, name: override.displayName } : { ...src };
+            const copy = { ...src };
+            if (override && override.displayName) copy.name = override.displayName;
+            if (override && override.category) copy.playlistCategory = override.category;
+            return copy;
         }).filter(Boolean);
         return { name: pl.label, description: '', cover: coverUrlOf(pl), splitByCategory: !!pl.splitByCategory, songs, isPlaylist: true, publicKey: pl.key, code: pl.code };
     }
@@ -3078,7 +3081,9 @@
             let key = '__notes__';
             if (s.type !== 'note') {
                 const current = state.songs.find(x => x.id === s.id) || s;
-                key = CATEGORY_LABELS[current.category] ? current.category : 'autre';
+                // Une playlist publique peut ranger un chant ailleurs que la bibliothèque (itemOverrides).
+                const category = s.playlistCategory || current.category;
+                key = CATEGORY_LABELS[category] ? category : 'autre';
             }
             if (!groups.has(key)) groups.set(key, []);
             groups.get(key).push({ song: s, index });
@@ -3706,7 +3711,7 @@
 
     /* ─── PLAYLISTS PUBLIQUES ───
        Format de public_playlists.json : { key, label, code: string|null, cover: chemin GitHub de la
-       photo, splitByCategory, songIds: [...], itemOverrides: { songId: { displayName } } }. */
+       photo, splitByCategory, songIds: [...], itemOverrides: { songId: { displayName, category } } }. */
     async function persistPublicPlaylistsChange(newList, message) {
         await commitTextToGithub('public_playlists.json', JSON.stringify(newList, null, 2), message);
         PUBLIC_PLAYLISTS = newList;
@@ -3774,6 +3779,7 @@
                     const src = state.songs.find(s => s.id === id);
                     const item = { type: 'song', id, name: src ? src.name : '' };
                     if (overrides[id] && overrides[id].displayName) item.displayName = overrides[id].displayName;
+                    if (overrides[id] && overrides[id].category) item.playlistCategory = overrides[id].category;
                     return item;
                 })
             };
@@ -3874,7 +3880,12 @@
             }
 
             const itemOverrides = {};
-            d.items.forEach(it => { if (it.displayName) itemOverrides[it.id] = { displayName: it.displayName }; });
+            d.items.forEach(it => {
+                const override = {};
+                if (it.displayName) override.displayName = it.displayName;
+                if (it.playlistCategory) override.category = it.playlistCategory;
+                if (Object.keys(override).length) itemOverrides[it.id] = override;
+            });
             const entry = {
                 key, label: name, code: d.code, cover: d.cover, coverUrl: d.coverUrl || null,
                 splitByCategory: !!d.splitByCategory, songIds: d.items.map(it => it.id), itemOverrides

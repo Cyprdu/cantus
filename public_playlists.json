@@ -4,12 +4,237 @@
     "label": "Chants de l'Emmanuel",
     "code": "09344206",
     "cover": "covers/playlists/emmanuel-mue2t8tl.jpg",
-    "splitByCategory": false,
+    "splitByCategory": true,
     "songIds": [
       "a9be401e25a4d18440e8dbc782007908130e2e60",
-      "39e85b29c5b227fb6adbd12c0892b3ab153e6f51"
+      "39e85b29c5b227fb6adbd12c0892b3ab153e6f51",
+      "53c284b7d0f7ea01ed62719d0eb0b0c51ff2091e",
+      "c6d68dbdf29c40c60bd6f81b71dbb99e66dbe128",
+      "d841ca22c037dbf447b64a8a54f82d8c92968c04",
+      "d7fde93a570a88da870e9eb3c19b9249b4889ba7",
+      "0c80ed3e15786683f68c997d3eb14c62151c9f3e",
+      "e48792a77bd3c07e1dd45565e603cc14cc6d23a1",
+      "c0073465447ba3e4a678df44bb02ec3f7df2dc1d",
+      "290b5d8cf9c30f62acb4a741fdee092a126df6fe",
+      "dfe9fcca00b191ca49f7ebe7f6d4f79054ff4a8c",
+      "8cf7750baaf4963b8ea42d78157b7f660c1d1fe9",
+      "91b62ff277a0846ffa3c6ffae7aeab2effee2c89",
+      "e646dbc98b99654d332dfd5f1a603177aaa3101e",
+      "196bfc518379669c17e02599eea52f804b322ef5",
+      "ba2fbffbd2753dd1004b9f82f79f924aff29fab9",
+      "210aaf2037efb85d00d7d96f8cd8baa33a96d46a",
+      "669b10de2cb7a8cfc016d1f5650b5311690041fb",
+      "0eff0b86bd24dbd30914d7491d5c3fb71af420d8",
+      "de09bd5236a3b57715fcb58890deace2152e8a9a",
+      "93ec318201ccaf671b2d66e9f885a59923ed9642",
+      "235f5e3f86caa04b96be03833851f62d1794f911",
+      "859e70149e15014621300d1940de0f1fb3035b8e",
+      "755bb5f8ed89bd5649fa0dd3ac75f9c6b68296b9",
+      "3c2b53b3ac9c82c364f9f2192abbfb49d4a5f980",
+      "4aa68e3a5ffe371c04907888ba9e26e1cbcde28e",
+      "4bfd90965a84f402f9fe95d1a00d77ddadc90a79",
+      "a4eb3a9688374fe4a56b82bb0332632d165b654c",
+      "758891c9392eb69ec8568cc8daf0d1a082cc2f64",
+      "f314cd22e1107c6625c3cc4e1cc058e8f75dd1ad",
+      "0ef4bab1ddbd433bc3c9a50bf268e95215bfb23a",
+      "ec137cb5af7582b311f4dd24d3043fb1c0b50ade",
+      "6673ce3686eabdb407d87ce2cc82741a8c493740",
+      "a5536beb9587b3f88483aa1e9dff1ed6862131e0",
+      "dc938ef2b8c45161f990ddc5e2aa0abe52081512",
+      "00f8fda166bb12af12187cb84bd96be7b9befc8a",
+      "35f553eaea55d20c235dacc7f8b1089de89c4c4e",
+      "2dd1225d41b326fbee34c8c3c28a7887317334a9",
+      "46731f8b2403bf0878770ef40d5d0ce17c2911cc",
+      "41ecd8a85edaef76059bbbad58c1edbf66deb915",
+      "d07dead5abd97ee87a5e754c541134ad1d7a198a",
+      "79021ff9aada4fca4f7142815e8127facade282d",
+      "34394979a5ddebcccd7c81846c18af4654ae3249",
+      "d37d8157edf856fb766a933d3b712d2a8cb809bb",
+      "1953a8c36467d4c700d75e3a8915fcdb2aeb6e0d",
+      "09b1c94726b57eb7b24e40840483577e07684449",
+      "48b6a7462622d10ed2eeffc369ee99ecd1fa2a38",
+      "4d9cd8be68689f6c78bdec859e0aeb592f2f18f3",
+      "381eb4af81458efe138d39f8cf5c6f17183beb10",
+      "3b6ae189675280d64165f7f055ef32ce25d2442c",
+      "3851fe3abbeb1af4ac3caccbeada0c03cf6f5f8e",
+      "363f297e9bb89bd8867016d3039d32eb8a1effb3",
+      "8ececd78bc32cd6af119c60205e18079062650bd",
+      "c672423e8bb4aa39a020e6adfb5155d176e2f786",
+      "53dc75660329a06cb8da8be5919b95a5872acd5e",
+      "a83e2739451b200bed3b6a6b4513a26625b5c674",
+      "f831f45b261398e93767830df4b328ad881bfb73",
+      "72f9c259a6a3a2b0376d9fcea14ea4e43b38b3fa",
+      "3d08b0a9fef25400884a0aac33b749f169a81d80",
+      "7028ad9edb8b210e90fb9005d5dcd9da083b8bfe",
+      "b82ffc33562aa3417b842e8dcdbdc14bd42381dc",
+      "4d79ef5cd7f2321a8af212a7414e51a4fa9c115a",
+      "e9dae3398e92d9b1d9d7bc2474657a4d7a2369f2",
+      "1a713443f10a0aae831cdf046a2f8a8dd683a3ec",
+      "04dd367f6dfcb0ec6880fb0d8a76f2b800f65ddd",
+      "19ca9e1b84c465b9d4b4de1bd03e1667db93c46a",
+      "24ba05b7946c500ffcfa8c9a17dc5af8c04b1791",
+      "ad17900440a70dcc6b9e558da7fa2388dc35b8f6",
+      "c4331cba778e62e0fd687643ff1fcf88c852d64f",
+      "07176ab0938b3d4f00872b91ae0bc92336e67991",
+      "e51542cacf1c734f104437549ea59581a0e4de1a",
+      "116f3c9fb2384e7daf8ca7b81f968650c4fc1bb4",
+      "43a3974701ef382684e32858cb23fbf72b1301e7",
+      "8e668ec4ae746c107a816e48b9c8a5f6191a33b1",
+      "823df0e8fe0f719e96006f8852bb601ce4c931d7",
+      "b6824e8ced4b3345341e29b80e3bcf3aac86304c",
+      "e5d5618797d60c51bcfbc70fbdb66950bca3ff6b",
+      "b33b689feecede8ad16c82e9f3ecbc201a79dc78",
+      "076c5a7cf542e37496f4b3c1351033042967497f",
+      "ba798d7e49dff71af4659f1a9909764a343dcb16",
+      "a1ffc3bcf5b814d54dcfd75032c4dfd4d1c7bdef",
+      "4915006bcb54afaab4478f55f66bdac53aea1b4a",
+      "f531f7dcb0930d9b0ea87f6a164054763062e621",
+      "7d3c131c10eb31a0d7225028dbbde09eb87d1479",
+      "ae3ac043df33c9dd2f0138183e028e0b73b2d7ab",
+      "7eea8236e24329f352d2778fcfe0fbaaa4b5ca70",
+      "e356174facceae86299aea579527248e64deabc9",
+      "9fbb9b89abae55baaf0c46ff681df642a41ae73e",
+      "4cb83a1c32897d4d1a3e816f1aeb3a56b2aff038",
+      "3bf79e66fdbd07f8a95414a953c472ffeca6fb57",
+      "2331760eb8328d817ab79db14eedda7ae4204c66",
+      "6d89dfeba528e60633fe9c4bd93239ff0b929b38",
+      "9850a4c15973abc1cdf869a88bfab24d856b5c76",
+      "70836a09d5b2366f2f77ad8d62675f3aaec568f6",
+      "d2eff41af1e1be264e6493ee476a3ec40c2f7cc9",
+      "1d8f54e8e4de87a790379d58355ca49762868922",
+      "f7fb9d09231589779da2d40ba3d49369cac4a191",
+      "5f235db211e6cd629d055deca58fa41cb68444a2",
+      "af2152032e8e94d22ca5222530b5ad0f3f50ea7b",
+      "c93dbcb388da3f37896fdc0602d4174153c1ffab",
+      "1095016fa66a4152eb93a8e09be8217d54970c99",
+      "4a5f5237f328d8bd4bb3bdba92420384982aee03",
+      "a9c7f44eb511b4cd14cd9809225a8765be9468cb",
+      "818b4ee7c2c18440ae6c86a5728a3d533f0f6a2d",
+      "3f8dce0aaaeabbf24e0329bd0464ee86047c27a2",
+      "02d57bc3afd619632589f64eaf42b8347ea4e98b",
+      "07bffb2f615c5ca0965f0e26b08687a43ffbfbc9",
+      "43488ebc6a946fcc942837355d009ef26a15d5df",
+      "26a06576647c6525df484fd5c5bda73ec06cf457",
+      "eb7e61a6a9d03b2af377405cffed75e4413ef940",
+      "f54b2b661f773e4603e02e776097b45feafa9662",
+      "0ca6847709ed60990310386457a8e3a6dc6f5f1d",
+      "9ec244936830ac29f7a47afb803a334888cd096b",
+      "caffc077327d86fc684ea790a0d967675aab0d5c",
+      "a3c83195a9dd4f9a66d5e2cce7859fcde2929bd3",
+      "b450f10abdbd679417b5b525a8f14591846c278a",
+      "b1258ee56a78687662abe95293d4d2634b741add",
+      "251e70e1c6e97e72b1b75bf638b1933a3394bf81",
+      "ebe3ade5b1de3fa25a7642d16de01d98a296ec52",
+      "c0f8f59db5e8d70745c01b0de1b69879ff2e0a81",
+      "4a165a14136c75303acf5f07a75b7741aeec9d86",
+      "2c89993d8f85c95f97cc5e29ed7d5aacfe1dd613",
+      "00246b46b2c026a1465a511547542de48c5fdb79",
+      "c27d1ab568fcac84056eb643fb5f49d2ba2936d2",
+      "7d0f762a5a5ce28e26fc24d86abab85e29e93cea",
+      "cd51a446b8c5498e62c64044029c69a3b58b732b",
+      "01159fec614d44a7d5496ad48958586eb2ce37fb",
+      "0eb679e4458d0a0cc2d80aa99d77db241640bb68",
+      "bffb42a4f419e15c06ab1eeb2534ed21a7ff8a0a",
+      "8dcec55a1e0ff7aac30165857ae73acd6ad92f89",
+      "269f48be4166b327e441d2b94a795b4a57ee69ba",
+      "2004dc4010ee344bd8651f6be178cb4ab2b16bc1",
+      "34bf5dc53b7a66cfea154fd7581f692e5b43b28d",
+      "65be45c223de7ed75970666d080b2a47457f7f0a",
+      "25b0316038dc0d1ac2290f4b03e87ebcbdc18d80",
+      "1a5d031200c0e2d7206d8f9976a509e6e41be718",
+      "c168db6c8bbfe610fae588315e3073064c4e2557",
+      "88cd6776d0ddf6bb5383d1f74f1cb3db34e7a701",
+      "de53affec16bdf17b870aabccd6206b251622b62",
+      "b51b5b26db4fa10a6aa3680441b670239d82b50c",
+      "7a57ab5979262c1c34a1277039b334a13d6f637b",
+      "710c9679f23ae4f5a93c0e305d2469f293167241",
+      "0cb3e9f3ce1940707475c109e02d61b8a5f80c45",
+      "227b66a7866ef80b42ae7919c044bd7216e91bb3",
+      "66b913e456365b2f5212fc908687abfa0b09ecee",
+      "2ed1a519962dae901232a0e817ddd7d3af24dfff",
+      "d4dbcdb84a496e78e0736b2a07f2944528ee5adf",
+      "91c52a2fcc62dffc0de148b305923faad972e5e8",
+      "22dce0b04431e20c9a51540c20514581fa5e5d7b",
+      "c2c48bdd57c1825c7a534cc51ec1851ff9c250c4",
+      "dfe010032bec84ea6487f6f72f180cf2247ada5f",
+      "e9dfaaff2a7b369a8c85cf8de8656743ea1baf5a",
+      "07735dbf79b4abf2b07bc45820ffc9fe7f1c72d4",
+      "7e9d5931aeae81f625a58cc864c7f7faa44c3974",
+      "5fa5f37d28ce0383eb8aa3044682794d39f964e6",
+      "fd3d734fea83941a7b556d1e9f5a6e8d55f762eb",
+      "3c5bf9c1b22127e432ff62ec0ce685b1d73489b4",
+      "29c4df79376f257e7bdcb27b0df3a9c824e7b99b",
+      "e3b8489879b7d2c55d1260e10e70fdde9eb4d6d1",
+      "d644400ca513a302a1dc244033f3ceb1b0473cb8",
+      "10e72a8eb86896a47f2589592e3298d938c5f5fd",
+      "7b453d380a4ea402b7368d2a696064b5748fb6bf",
+      "8167510775de643ae33e6f9f4565667ab40a4f35",
+      "66573ced986787a66fdbd650aaa23ed4242ac513",
+      "6d3e2387078446d20042db6a40be921af18a5420",
+      "5ef596d7fd8d6ddc74ee1680d9c3bd4999b39bbc"
     ],
-    "itemOverrides": {}
+    "itemOverrides": {
+      "a9be401e25a4d18440e8dbc782007908130e2e60": {
+        "category": "louange"
+      },
+      "39e85b29c5b227fb6adbd12c0892b3ab153e6f51": {
+        "category": "louange"
+      },
+      "4aa68e3a5ffe371c04907888ba9e26e1cbcde28e": {
+        "category": "louange"
+      },
+      "4bfd90965a84f402f9fe95d1a00d77ddadc90a79": {
+        "category": "louange"
+      },
+      "2dd1225d41b326fbee34c8c3c28a7887317334a9": {
+        "category": "louange"
+      },
+      "41ecd8a85edaef76059bbbad58c1edbf66deb915": {
+        "category": "louange"
+      },
+      "34394979a5ddebcccd7c81846c18af4654ae3249": {
+        "category": "louange"
+      },
+      "24ba05b7946c500ffcfa8c9a17dc5af8c04b1791": {
+        "category": "adoration"
+      },
+      "8e668ec4ae746c107a816e48b9c8a5f6191a33b1": {
+        "category": "adoration"
+      },
+      "ae3ac043df33c9dd2f0138183e028e0b73b2d7ab": {
+        "category": "adoration"
+      },
+      "3bf79e66fdbd07f8a95414a953c472ffeca6fb57": {
+        "category": "adoration"
+      },
+      "70836a09d5b2366f2f77ad8d62675f3aaec568f6": {
+        "category": "adoration"
+      },
+      "1d8f54e8e4de87a790379d58355ca49762868922": {
+        "category": "adoration"
+      },
+      "a9c7f44eb511b4cd14cd9809225a8765be9468cb": {
+        "category": "adoration"
+      },
+      "43488ebc6a946fcc942837355d009ef26a15d5df": {
+        "category": "adoration"
+      },
+      "f54b2b661f773e4603e02e776097b45feafa9662": {
+        "category": "communion"
+      },
+      "a3c83195a9dd4f9a66d5e2cce7859fcde2929bd3": {
+        "category": "esprit_saint"
+      },
+      "7d0f762a5a5ce28e26fc24d86abab85e29e93cea": {
+        "category": "esprit_saint"
+      },
+      "269f48be4166b327e441d2b94a795b4a57ee69ba": {
+        "category": "marie"
+      },
+      "de53affec16bdf17b870aabccd6206b251622b62": {
+        "category": "ordinaire"
+      }
+    }
   },
   {
     "key": "chorale_scoute_lyon_2026",
