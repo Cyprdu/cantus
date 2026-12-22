@@ -502,5 +502,34 @@
     ],
     "cover": "covers/messes/messe_rorate_mercredi_16_decembre_2026-mxokfolu.jpg",
     "coverUrl": "https://raw.githubusercontent.com/Cyprdu/cantus/3da31b45615829336a8596526bc1a2e98745674a/covers/messes/messe_rorate_mercredi_16_decembre_2026-mxokfolu.jpg"
+  },
+  {
+    "key": "jeudi_24_decembre_2026",
+    "label": "Jeudi 24 décembre 2026",
+    "date": "2026-12-24",
+    "code": "71669545",
+    "location": "Chapelle d’Ouilly",
+    "items": [
+      {
+        "type": "note",
+        "name": "PREMIÈRE LECTURE",
+        "ref": "2 S 7, 1-5.8b-12.14a.16",
+        "content": "Le roi David habitait enfin dans sa maison. Le Seigneur lui avait accordé la tranquillité en le délivrant de tous les ennemis qui l’entouraient. Le roi dit alors au prophète Nathan : « Regarde ! J’habite dans une maison de cèdre, et l’arche de Dieu habite sous un abri de toile ! » Nathan répondit au roi : « Tout ce que tu as l’intention de faire, fais-le, car le Seigneur est avec toi. » Mais, cette nuit-là, la parole du Seigneur fut adressée à Nathan : « Va dire à mon serviteur David : Ainsi parle le Seigneur : Est-ce toi qui me bâtiras une maison pour que j’y habite ? C’est moi qui t’ai pris au pâturage, derrière le troupeau, pour que tu sois le chef de mon peuple Israël. J’ai été avec toi partout où tu es allé, j’ai abattu devant toi tous tes ennemis. Je t’ai fait un nom aussi grand que celui des plus grands de la terre. Je fixerai en ce lieu mon peuple Israël, je l’y planterai, il s’y établira et ne tremblera plus, et les méchants ne viendront plus l’humilier, comme ils l’ont fait autrefois, depuis le jour où j’ai institué des juges pour conduire mon peuple Israël. Oui, je t’ai accordé la tranquillité en te délivrant de tous tes ennemis.\n\nLe Seigneur t’annonce qu’il te fera lui-même une maison. Quand tes jours seront accomplis et que tu reposeras auprès de tes pères, je te susciterai dans ta descendance un successeur, qui naîtra de toi, et je rendrai stable sa royauté. Moi, je serai pour lui un père ; et lui sera pour moi un fils. Ta maison et ta royauté subsisteront toujours devant moi, ton trône sera stable pour toujours. »\n\n– Parole du Seigneur."
+      },
+      {
+        "type": "note",
+        "name": "PSAUME",
+        "ref": "88 (89), 2-3, 4-5, 27.29",
+        "content": "Ton amour, Seigneur, sans fin je le chante !\n\nL’amour du Seigneur, sans fin je le chante ; ta fidélité, je l’annonce d’âge en âge. Je le dis : C’est un amour bâti pour toujours ; ta fidélité est plus stable que les cieux.\n\n« Avec mon élu, j’ai fait une alliance, j’ai juré à David, mon serviteur : J’établirai ta dynastie pour toujours, je te bâtis un trône pour la suite des âges.\n\n« Il me dira : Tu es mon Père, mon Dieu, mon roc et mon salut ! Sans fin je lui garderai mon amour, mon alliance avec lui sera fidèle. »"
+      },
+      {
+        "type": "note",
+        "name": "ÉVANGILE",
+        "ref": "Lc 1, 67-79",
+        "content": "En ce temps-là, à la naissance de Jean Baptiste, Zacharie, son père, fut rempli d’Esprit Saint et prononça ces paroles prophétiques : « Béni soit le Seigneur, le Dieu d’Israël, qui visite et rachète son peuple. Il a fait surgir la force qui nous sauve dans la maison de David, son serviteur, comme il l’avait dit par la bouche des saints, par ses prophètes, depuis les temps anciens : salut qui nous arrache à l’ennemi, à la main de tous nos oppresseurs, amour qu’il montre envers nos pères, mémoire de son alliance sainte ; serment juré à notre père Abraham de nous rendre sans crainte, afin que, délivrés de la main des ennemis, nous le servions dans la justice et la sainteté, en sa présence, tout au long de nos jours.\n\nToi aussi, petit enfant, tu seras appelé prophète du Très-Haut ; tu marcheras devant, à la face du Seigneur, et tu prépareras ses chemins, pour donner à son peuple de connaître le salut par la rémission de ses péchés, grâce à la tendresse, à l’amour de notre Dieu, quand nous visite l’astre d’en haut, pour illuminer ceux qui habitent les ténèbres et l’ombre de la mort, pour conduire nos pas au chemin de la paix. »\n\n– Acclamons la Parole de Dieu."
+      }
+    ],
+    "cover": "covers/messes/jeudi_24_decembre_2026-mxyqwrm2.jpg",
+    "coverUrl": "https://raw.githubusercontent.com/Cyprdu/cantus/c5e49c85f6349f34784eb6a9799e53a60c390904/covers/messes/jeudi_24_decembre_2026-mxyqwrm2.jpg"
   }
 ]
