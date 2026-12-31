@@ -574,52 +574,38 @@
   },
   {
     "key": "jeudi_31_decembre_2026",
-    "label": "Jeudi 31 décembre 2026",
-    "date": "2026-12-31",
+    "label": "Vendredi 1 janvier 2027",
+    "date": "2027-01-01",
     "code": "31757058",
     "location": "Maison ADRIEN",
     "items": [
       {
         "type": "song",
-        "id": "4dae5376d7d0a1a8aff689bac64dd5e7b58fb015"
-      },
-      {
-        "type": "song",
-        "id": "c6298e1e15d801db7f73d013287ec2f9b975b6f2"
-      },
-      {
-        "type": "song",
-        "id": "360d37f4b95fdb729f36d2dd86d55e3a254aca2b"
-      },
-      {
-        "type": "song",
-        "id": "72f8877e51af793d6ed7e33c3045e3e02575ade3"
-      },
-      {
-        "type": "song",
-        "id": "a12608e1a775d1e396bb587f63dfef8cbc573b84"
-      },
-      {
-        "type": "song",
-        "id": "9301829d21449f365ade117554427a36aa585abf"
+        "id": "7192629be42a38e50242e164b3a7ad2433f64fb6"
       },
       {
         "type": "note",
         "name": "PREMIÈRE LECTURE",
-        "ref": "1 Jn 2, 18-21",
-        "content": "Mes enfants, c’est la dernière heure et, comme vous l’avez appris, un anti-Christ, un adversaire du Christ, doit venir ; or, il y a dès maintenant beaucoup d’anti-Christs ; nous savons ainsi que c’est la dernière heure. Ils sont sortis de chez nous mais ils n’étaient pas des nôtres ; s’ils avaient été des nôtres, ils seraient demeurés avec nous. Mais pas un d’entre eux n’est des nôtres, et cela devait être manifesté. Quant à vous, c’est de celui qui est saint que vous tenez l’onction, et vous avez tous la connaissance. Je ne vous ai pas écrit que vous ignorez la vérité, mais que vous la connaissez, et que de la vérité ne vient aucun mensonge.\n\n– Parole du Seigneur."
+        "ref": "Nb 6, 22-27",
+        "content": "Le Seigneur parla à Moïse. Il dit : « Parle à Aaron et à ses fils. Tu leur diras : Voici en quels termes vous bénirez les fils d’Israël : “Que le Seigneur te bénisse et te garde ! Que le Seigneur fasse briller sur toi son visage, qu’il te prenne en grâce ! Que le Seigneur tourne vers toi son visage, qu’il t’apporte la paix !” Ils invoqueront ainsi mon nom sur les fils d’Israël, et moi, je les bénirai. »\n\n– Parole du Seigneur."
       },
       {
         "type": "note",
         "name": "PSAUME",
-        "ref": "95 (96), 1-2a, 11-12a, 12b-13ab",
-        "content": "Joie au ciel ! Exulte la terre !\n\nChantez au Seigneur un chant nouveau, chantez au Seigneur, terre entière, chantez au Seigneur et bénissez son nom !\n\nJoie au ciel ! Exulte la terre ! Les masses de la mer mugissent, la campagne tout entière est en fête.\n\nLes arbres des forêts dansent de joie devant la face du Seigneur, car il vient, car il vient pour juger la terre."
+        "ref": "Ps 66 (67), 2-3, 5, 6.8",
+        "content": "Que Dieu nous prenne en grâce et qu’il nous bénisse !\n\nQue Dieu nous prenne en grâce et nous bénisse, que son visage s’illumine pour nous ; et ton chemin sera connu sur la terre, ton salut, parmi toutes les nations.\n\nQue les nations chantent leur joie, car tu gouvernes le monde avec justice ; tu gouvernes les peuples avec droiture, sur la terre, tu conduis les nations.\n\nQue les peuples, Dieu, te rendent grâce ; qu'ils te rendent grâce tous ensemble ! Que Dieu nous bénisse, et que la terre tout entière l’adore !"
+      },
+      {
+        "type": "note",
+        "name": "DEUXIÈME LECTURE",
+        "ref": "Ga 4, 4-7",
+        "content": "Frères, lorsqu’est venue la plénitude des temps, Dieu a envoyé son Fils, né d’une femme et soumis à la loi de Moïse, afin de racheter ceux qui étaient soumis à la Loi et pour que nous soyons adoptés comme fils. Et voici la preuve que vous êtes des fils : Dieu a envoyé l’Esprit de son Fils dans nos cœurs, et cet Esprit crie « Abba ! », c’est-à-dire : Père ! Ainsi tu n’es plus esclave, mais fils, et puisque tu es fils, tu es aussi héritier : c’est l’œuvre de Dieu.\n\n– Parole du Seigneur."
       },
       {
         "type": "note",
         "name": "ÉVANGILE",
-        "ref": "Jn 1, 1-18",
-        "content": "Au commencement était le Verbe, et le Verbe était auprès de Dieu, et le Verbe était Dieu. Il était au commencement auprès de Dieu. C’est par lui que tout est venu à l’existence, et rien de ce qui s’est fait ne s’est fait sans lui. En lui était la vie, et la vie était la lumière des hommes ; la lumière brille dans les ténèbres, et les ténèbres ne l’ont pas arrêtée. Il y eut un homme envoyé par Dieu ; son nom était Jean. Il est venu comme témoin, pour rendre témoignage à la Lumière, afin que tous croient par lui. Cet homme n’était pas la Lumière, mais il était là pour rendre témoignage à la Lumière.\n\nLe Verbe était la vraie Lumière, qui éclaire tout homme en venant dans le monde. Il était dans le monde, et le monde était venu par lui à l’existence, mais le monde ne l’a pas reconnu. Il est venu chez lui, et les siens ne l’ont pas reçu. Mais à tous ceux qui l’ont reçu, il a donné de pouvoir devenir enfants de Dieu, eux qui croient en son nom. Ils ne sont pas nés du sang, ni d’une volonté charnelle, ni d’une volonté d’homme : ils sont nés de Dieu. Et le Verbe s’est fait chair, il a habité parmi nous, et nous avons vu sa gloire, la gloire qu’il tient de son Père comme Fils unique, plein de grâce et de vérité.\n\nJean le Baptiste lui rend témoignage en proclamant : « C’est de lui que j’ai dit : Celui qui vient derrière moi est passé devant moi, car avant moi il était. » Tous nous avons eu part à sa plénitude, nous avons reçu grâce après grâce ; car la Loi fut donnée par Moïse, la grâce et la vérité sont venues par Jésus Christ.\n\nDieu, personne ne l’a jamais vu ; le Fils unique, lui qui est Dieu, lui qui est dans le sein du Père, c’est lui qui l’a fait connaître.\n\n– Acclamons la Parole de Dieu."
+        "ref": "Lc 2, 16-21",
+        "content": "En ce temps-là, les bergers se hâtèrent d’aller à Bethléem, et ils découvrirent Marie et Joseph, avec le nouveau-né couché dans la mangeoire. Après avoir vu, ils racontèrent ce qui leur avait été annoncé au sujet de cet enfant. Et tous ceux qui entendirent s’étonnaient de ce que leur racontaient les bergers. Marie, cependant, retenait tous ces événements et les méditait dans son cœur. Les bergers repartirent ; ils glorifiaient et louaient Dieu pour tout ce qu’ils avaient entendu et vu, selon ce qui leur avait été annoncé.\n\nQuand fut arrivé le huitième jour, celui de la circoncision, l’enfant reçut le nom de Jésus, le nom que l’ange lui avait donné avant sa conception.\n\n– Acclamons la Parole de Dieu."
       }
     ],
     "cover": "covers/messes/jeudi_31_decembre_2026-mybky9rv.jpg",
